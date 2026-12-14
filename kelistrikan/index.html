@@ -2,10 +2,18 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kelistrikan dan Elektronika · Lecture Notes</title>
   <meta name="description" content="TRM 3003 Kelistrikan dan Elektronika — slide materi kuliah, Fajrul Falah, S.Si, M.Sc.">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <!-- "Add to Home Screen": opens without the browser bars (the only real fullscreen on iPhone) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kelistrikan">
+  <meta name="theme-color" content="#A31F34">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -59,7 +67,8 @@
     }
 
     /* ---------- fullscreen slide player (opens over this page) ---------- */
-    #player { position: fixed; inset: 0; z-index: 100; background: #111214; display: none; }
+    #player { position: fixed; inset: 0; z-index: 100; background: #111214; display: none;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     #player.open { display: block; }
     #player iframe { width: 100%; height: 100%; border: 0; display: block; background: #111214; }
     body.playing { overflow: hidden; }

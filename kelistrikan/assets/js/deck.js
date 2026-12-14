@@ -99,15 +99,27 @@
 
   // inside the index page's player the page owns fullscreen; we just ask it
   const embedded = window.parent !== window;
+  // Fullscreen API, with the webkit-prefixed variant (iPad Safari). iPhone Safari has none
+  // for pages, so there the button is hidden and the deck simply fills the browser window.
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function fsEnter() {
+    const el = document.documentElement, r = el.requestFullscreen || el.webkitRequestFullscreen;
+    try { const p = r && r.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+  function fsExit() {
+    const x = document.exitFullscreen || document.webkitExitFullscreen;
+    try { const p = x && x.call(document); if (p && p.catch) p.catch(() => {}); return p; } catch (e) {}
+  }
   function toggleFullscreen() {
+    if (!fsSupported) return;
     if (embedded) { window.parent.postMessage({ deck: 'fs' }, '*'); return; }
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
+    fsEl() ? fsExit() : fsEnter();
   }
   function closeDeck() {
     if (embedded) { window.parent.postMessage({ deck: 'close' }, '*'); return; }
     const go = () => { location.href = document.getElementById('home').href; };
-    if (document.fullscreenElement) document.exitFullscreen().then(go, go); else go();
+    if (fsEl()) { const p = fsExit(); p && p.then ? p.then(go, go) : go(); } else go();
   }
   window.addEventListener('message', (e) => {
     if (e.source === window.parent && e.data && e.data.deck === 'fs-state') document.body.classList.toggle('is-fs', !!e.data.on);
@@ -216,7 +228,8 @@
     document.getElementById('cue').addEventListener('click', (e) => { e.stopPropagation(); next(); });
     document.getElementById('prev').addEventListener('click', (e) => { e.stopPropagation(); back(); });
     document.getElementById('fs').addEventListener('click', (e) => { e.stopPropagation(); e.currentTarget.blur(); toggleFullscreen(); });
-    document.addEventListener('fullscreenchange', () => document.body.classList.toggle('is-fs', !!document.fullscreenElement));
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => document.body.classList.toggle('is-fs', !!fsEl())));
+    if (!fsSupported) document.body.classList.add('no-fs');
     // double-click on empty slide background also toggles fullscreen
     deck.addEventListener('dblclick', (e) => {
       if (document.body.classList.contains('overview')) return;

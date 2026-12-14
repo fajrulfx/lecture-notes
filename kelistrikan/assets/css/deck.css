@@ -156,7 +156,7 @@ body.chrome #prev { opacity: 1; }
 #fs .off, body.is-fs #fs .on { display: none; }
 body.is-fs #fs .off { display: block; }
 body.chrome #fs { opacity: 1; }
-body.overview #fs { display: none; }
+body.overview #fs, body.no-fs #fs { display: none; }
 #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--maroon); z-index: 49; transition: width .4s var(--ease); }
 #counter { position: fixed; right: 90px; bottom: 34px; z-index: 50; font: 500 14px var(--font); color: #888; opacity: 0; transition: opacity .3s; }
 body.chrome #counter { opacity: 1; }
