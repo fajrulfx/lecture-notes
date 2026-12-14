@@ -1,0 +1,26 @@
+/* owned by inst-motor.js — slide #inst-motor (classes .im-*) */
+#inst-motor .im-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.im-svg text { font-family: var(--font); }
+.im-lbl { font: 700 26px var(--font); fill: var(--ink); }
+.im-tiny { font: 600 14px var(--font); fill: #50565c; }
+.im-tagt { font: 650 16px var(--font); fill: var(--ink-2); }
+.im-tag rect { fill: #fff; stroke: #CDD1D6; stroke-width: 1.5; }
+.im-stud { font: 800 40px var(--font); fill: #EDE6D6; letter-spacing: .02em; }
+
+/* clickables */
+.im-svg [data-click] { cursor: pointer; }
+.im-hot { fill: transparent; }
+
+/* MCB lever: down = OFF, up = ON */
+.im-lever { transform: translateY(34px); transition: transform .35s var(--ease); }
+.is-run .im-lever { transform: none; }
+.im-mcb-win { fill: #2e9b47; transition: fill .3s; }
+.is-run .im-mcb-win { fill: #d62b2b; }
+
+/* current flow inside the cores */
+.im-flow { stroke: #ffffff; stroke-dasharray: 10 38; opacity: 0; transition: opacity .6s var(--ease); animation: im-flow 1.8s linear infinite; }
+.is-run .im-flow { opacity: .3; }
+@keyframes im-flow { to { stroke-dashoffset: -48; } }
+.im-flow-cable { stroke: #FFE08A; stroke-dasharray: 14 46; animation-name: im-flow-c; }
+@keyframes im-flow-c { to { stroke-dashoffset: -60; } }

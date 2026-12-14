@@ -1,0 +1,19 @@
+/* owned by k-soal.js — slide #k-soal */
+.ks-left { position: absolute; left: 120px; top: 340px; width: 820px; z-index: 2; }
+.ks-kick { display: inline-block; font: 750 26px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--maroon);
+  padding: 10px 20px; border-radius: 12px; background: var(--maroon-tint); }
+.slide .ks-q { margin-top: 30px; font-size: 54px; line-height: 1.32; font-weight: 550; color: var(--ink); letter-spacing: -0.018em; }
+.ks-q b { color: var(--maroon); font-weight: 800; white-space: nowrap; }
+
+.ks-given { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; max-width: 740px; }
+.ks-g { display: flex; align-items: baseline; gap: 16px; padding: 18px 28px; border-radius: 18px; background: #F5F6F8; border: 2px solid #E8EAEE;
+  font-size: 38px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ks-g i { font-style: italic; font-weight: 700; font-family: Georgia, 'Times New Roman', serif; font-size: 42px; }
+.ks-g i sub { font-family: var(--font); font-style: normal; font-weight: 600; font-size: 22px; margin-left: 2px; color: var(--ink-soft); }
+.ks-g span { color: var(--ink-soft); }
+.ks-g b { font-weight: 800; }
+.ks-g.ks-ask { background: #fff; border-color: var(--maroon-soft); }
+.ks-g.ks-ask b { color: var(--maroon); }
+
+.ks-stage { position: absolute; z-index: 1; cursor: pointer; }
+.ks-stage .ks-3d { width: 100%; height: 100%; display: block; }

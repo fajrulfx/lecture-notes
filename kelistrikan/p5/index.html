@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Pertemuan 5: Listrik 3 Fasa dan Motor Listrik">
+<title>P5 · Listrik 3 Fasa dan Motor Listrik</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+<link rel="stylesheet" href="css/pole.css">
+<link rel="stylesheet" href="css/cnc.css">
+<link rel="stylesheet" href="css/motor.css">
+<link rel="stylesheet" href="css/soal.css">
+<link rel="stylesheet" href="css/instalasi.css">
+<link rel="stylesheet" href="css/inst-motor.css">
+<link rel="stylesheet" href="css/nameplate.css">
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+  <!-- shared 3D layer for the pole slides (owned by js/slides/pole-scene.js) -->
+  <div id="pole-layer"></div>
+
+  <!-- ===================== Judul ===================== -->
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Listrik 3 Fasa dan Motor Listrik</h1>
+    <div class="sub">Dari stop kontak rumah sampai mesin pabrik</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- ===================== 1–3 · Tiang listrik (3D, pole-scene.js) ===================== -->
+  <!-- 2 · Tiang listrik di depan rumah -->
+  <section class="slide bleed" id="pole-1"><div class="mount"></div></section>
+  <!-- 3 · Kabel di tiang listrik -->
+  <section class="slide bleed" id="pole-2"><div class="mount"></div></section>
+  <!-- 4 · Kabel R, S, T, dan N -->
+  <section class="slide bleed" id="pole-3"><div class="mount"></div></section>
+
+  <!-- ===================== 4 · Alat industri ===================== -->
+  <section class="slide" id="industri"><div class="mount"></div></section>
+
+  <!-- ===================== 5 · Mesin CNC DTECH ===================== -->
+  <section class="slide bleed-dark" id="dtech"><div class="mount"></div></section>
+
+  <!-- ===================== 6 · Highlight listrik 1 / 3 fasa ===================== -->
+  <section class="slide bleed-dark" id="dtech-spec"><div class="mount"></div></section>
+
+  <!-- ===================== 7 · Grafik listrik 1 fasa ===================== -->
+  <section class="slide" id="ac-dasar"><div class="mount"></div></section>
+
+  <!-- ===================== 8 · Rumah 1 fasa, industri 3 fasa ===================== -->
+  <section class="slide" id="rumah-industri"><div class="mount"></div></section>
+
+  <!-- ===================== 9 · Lampu berkedip ===================== -->
+  <section class="slide" id="lampu"><div class="mount"></div></section>
+
+  <!-- ===================== 10 · Kipas angin ===================== -->
+  <section class="slide" id="kipas"><div class="mount"></div></section>
+
+  <!-- ===================== 11 · Proses potong CNC (cnc-cut.js) ===================== -->
+  <section class="slide" id="cnc-cut"><div class="mount"></div><div class="bar"></div></section>
+
+  <!-- ===================== 12 · 1 fasa → 3 fasa (cnc-cut.js) ===================== -->
+  <section class="slide" id="cnc-stabil"><div class="mount"></div><div class="bar"></div></section>
+
+  <!-- ===================== 13 · Rangkuman singkat ===================== -->
+  <section class="slide" id="rangkuman">
+    <div class="bar"></div>
+    <div class="pad" style="justify-content:center;">
+      <p style="font-size:64px; font-weight:500; color:var(--ink-soft); letter-spacing:-0.015em;">Kita butuh listrik yang lebih stabil.</p>
+      <h1 style="font-size:122px; line-height:1.05; letter-spacing:-0.035em; margin-top:36px; white-space:nowrap;">
+        Listrik 1 Fasa <span style="color:var(--muted); font-weight:600;">→</span> <span class="accent">Listrik 3 Fasa</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- ===================== 15 · Apa itu listrik 3 fasa (gelombang + fasor) ===================== -->
+  <section class="slide" id="tiga-fasa"><div class="mount"></div></section>
+
+  <!-- ===================== 16 · Jaringan PLN: rumah R/S/T + industri (rumah-industri.js) ===================== -->
+  <section class="slide" id="rumah-industri-2"><div class="mount"></div></section>
+
+  <!-- ===================== 17 · Keunggulan listrik 3 fasa ===================== -->
+  <section class="slide" id="keunggulan"><div class="mount"></div></section>
+
+  <!-- ===================== 18 · 1. Daya stabil (cnc-cut.js, same as #13) ===================== -->
+  <section class="slide" id="k-daya"><div class="mount"></div></section>
+
+  <!-- ===================== 19 · Soal: mesin 15 kW (k-soal.js) ===================== -->
+  <section class="slide" id="k-soal"><div class="mount"></div></section>
+
+  <!-- ===================== 20 · Perhitungan arus 1 vs 3 fasa ===================== -->
+  <section class="slide" id="k-arus"><div class="mount"></div></section>
+
+  <!-- ===================== 21 · 3. Gerakan motor lebih stabil (motor-field.js) ===================== -->
+  <section class="slide" id="k-motor"><div class="mount"></div></section>
+
+  <!-- ===================== 22 · Judul bagian: perbandingan instalasi ===================== -->
+  <section class="slide" id="instalasi">
+    <div class="bar"></div>
+    <div class="pad" style="justify-content:center;">
+      <h1 style="font-size:104px; line-height:1.08; letter-spacing:-0.035em;">Perbandingan instalasi<br><span class="accent">listrik 1 fasa</span> dan <span class="accent">3 fasa</span></h1>
+    </div>
+  </section>
+
+  <!-- ===================== 23 · Instalasi 1 fasa (instalasi.js) ===================== -->
+  <section class="slide" id="inst-1"><div class="mount"></div></section>
+
+  <!-- ===================== 24 · Instalasi 3 fasa: R-S-T-N, satu fasa untuk stop kontak (instalasi.js) ===================== -->
+  <section class="slide" id="inst-3"><div class="mount"></div></section>
+
+  <!-- ===================== 25 · 3 fasa ke motor listrik (inst-motor.js) ===================== -->
+  <section class="slide" id="inst-motor"><div class="mount"></div></section>
+
+  <!-- ===================== 26 · Name plate motor: butuh 3 fasa (nameplate.js) ===================== -->
+  <section class="slide" id="nameplate"><div class="mount"></div></section>
+
+  <!-- ===================== 27 · Terima kasih ===================== -->
+  <section class="slide grid" id="terima-kasih">
+    <div class="bar"></div>
+    <div class="pad" style="justify-content:center; align-items:center; text-align:center;">
+      <h1 style="font-size:160px; letter-spacing:-0.04em;"><span class="accent">Terima kasih</span></h1>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/vendor/three.min.js"></script>
+<script src="../assets/js/deck.js"></script>
+<script src="../assets/js/viz.js"></script>
+<script src="js/slides/pole-scene.js"></script>
+<script src="js/slides/industri.js"></script>
+<script src="js/slides/dtech.js"></script>
+<script src="js/slides/ac-dasar.js"></script>
+<script src="js/slides/rumah-industri.js"></script>
+<script src="js/slides/lampu.js"></script>
+<script src="js/slides/kipas.js"></script>
+<script src="js/slides/cnc-cut.js"></script>
+<script src="js/slides/tiga-fasa.js"></script>
+<script src="js/slides/keunggulan.js"></script>
+<script src="js/slides/k-soal.js"></script>
+<script src="js/slides/motor-field.js"></script>
+<script src="js/slides/instalasi.js"></script>
+<script src="js/slides/inst-motor.js"></script>
+<script src="js/slides/nameplate.js"></script>
+</body>
+</html>

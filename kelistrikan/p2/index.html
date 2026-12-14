@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Pertemuan 2: Hukum Ohm dalam Rangkaian Listrik">
+<title>P2 · Hukum Ohm dalam Rangkaian Listrik</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/kit.css">
+<link rel="stylesheet" href="css/p2.css">
+</head>
+<body>
+
+<!-- shared drawings, reused with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- hand icon (palm up, line art) -->
+    <symbol id="hand" viewBox="0 0 60 84">
+      <path d="M38 82 V70 L52 52 C55 47 50 42 45 46 L41 52 V22 C41 16 33 16 33 22 V42 M33 42 V12 C33 6 24 6 24 12 V42 M24 42 V14 C24 8 15 8 15 14 V44 M15 44 V26 C15 20 6 20 6 26 V58 C6 68 11 75 15 82" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- small wall charger (slides 11, 12) -->
+    <symbol id="charger" viewBox="0 0 240 260">
+      <rect x="88" y="13" width="19" height="40" rx="3" fill="#B5B9C1"/>
+      <rect x="155" y="13" width="19" height="40" rx="3" fill="#B5B9C1"/>
+      <rect x="28" y="61" width="202" height="195" rx="30" fill="#DCDFE5"/>
+      <rect x="13" y="46" width="202" height="195" rx="30" fill="#fff" stroke="#D5D8DE" stroke-width="3"/>
+      <circle cx="172" cy="91" r="10" fill="#4CC38A"/>
+      <rect x="81" y="175" width="68" height="24" rx="2" fill="#1E1F23"/>
+    </symbol>
+    <!-- light bulb line icon -->
+    <symbol id="bulb-ico" viewBox="0 0 100 150">
+      <g fill="none" stroke="#DDA445" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 92 C24 80 6 72 6 47 C6 22 26 4 50 4 C74 4 94 22 94 47 C94 72 76 80 70 92 Z"/>
+        <path d="M30 107 H70 M30 121 H70"/>
+        <path d="M40 133 H60 C60 143 40 143 40 133 Z"/>
+      </g>
+    </symbol>
+    <!-- car battery, drawn in slide coordinates of slides 26–27 -->
+    <symbol id="aki" viewBox="0 0 1920 1080">
+      <ellipse cx="426" cy="872" rx="320" ry="28" fill="#D3D7DE"/>
+      <rect x="219" y="333" width="69" height="70" fill="#9EA3AA"/>
+      <ellipse cx="253" cy="333" rx="40" ry="18" fill="#D63B3B"/>
+      <rect x="565" y="333" width="69" height="70" fill="#9EA3AA"/>
+      <ellipse cx="599" cy="333" rx="40" ry="18" fill="#1F2024"/>
+      <rect x="118" y="390" width="618" height="68" rx="12" fill="#393B42"/>
+      <path d="M253 415 V439 M241 427 H265" stroke="#F08A96" stroke-width="5"/>
+      <path d="M588 427 H610" stroke="#fff" stroke-width="5"/>
+      <rect x="133" y="443" width="587" height="421" rx="90" fill="#2B2C31"/>
+      <rect x="208" y="523" width="437" height="229" rx="40" fill="#F2B544"/>
+      <text x="426" y="637" text-anchor="middle" font-size="104" font-weight="800" fill="#222" letter-spacing="-2">12 V</text>
+      <text x="426" y="707" text-anchor="middle" font-size="33" font-weight="750" fill="#222">AKI MOBIL</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="viewport">
+<main id="deck">
+
+  <!-- 1 · Judul -->
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Hukum Ohm</h1>
+    <div class="sub">dalam Rangkaian Listrik</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- 2 · Materi sebelumnya: arus, tegangan, daya, energi + P = I × V -->
+  <section class="slide" id="materi-sebelumnya">
+    <h2 class="ttl">Materi sebelumnya</h2>
+    <div class="mcard" style="top:267px">
+      <svg viewBox="0 0 90 90"><path d="M50 6 L30 46 H45 L36 84 L62 36 H47 L57 6 Z" fill="none" stroke="#A31F34" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <div class="k">Arus (I)</div><div class="d">aliran muatan listrik · Ampere (A)</div>
+    </div>
+    <div class="mcard" style="top:432px">
+      <svg viewBox="0 0 90 90"><path d="M45 8 L86 82 H4 Z" fill="none" stroke="#A31F34" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 30 L39 56 H47 L43 74 L55 48 H47 L52 30 Z" fill="none" stroke="#A31F34" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div class="k">Tegangan (V)</div><div class="d">dorongan yang membuat arus mengalir · Volt (V)</div>
+    </div>
+    <div class="mcard" style="top:598px">
+      <svg viewBox="0 0 90 90"><g fill="none" stroke="#A31F34" stroke-width="2.6" stroke-linecap="round"><path d="M5 70 A40 40 0 0 1 85 70"/><path d="M13 48 l6 3 M24 34 l4 5 M40 28 v6 M56 30 l-3 5 M70 38 l-5 4 M80 52 l-6 2"/><path d="M42 68 L74 38 L48 72 Z" stroke-linejoin="round"/><circle cx="45" cy="70" r="3.5"/></g></svg>
+      <div class="k">Daya (P)</div><div class="d">energi yang dipakai tiap detik · Watt (W)</div>
+    </div>
+    <div class="mcard" style="top:763px">
+      <svg viewBox="0 0 90 90"><g fill="none" stroke="#A31F34" stroke-width="2.6"><rect x="4" y="27" width="74" height="40" rx="3"/><rect x="78" y="39" width="8" height="16"/><path d="M14 35 V59 M22 35 V59 M30 35 V59 M38 35 V59 M46 35 V59 M54 35 V59 M62 35 V59 M70 35 V59"/></g></svg>
+      <div class="k">Energi (E)</div><div class="d">daya × waktu · Joule (J) atau Wh</div>
+    </div>
+    <div class="bx light" style="left:1296px; top:80px; width:559px; height:270px; border-radius:50px"></div>
+    <div class="a c" style="left:1296px; width:559px; top:130px; font-size:36px; color:#555">Hubungan Daya</div>
+    <div class="a c" style="left:1296px; width:559px; top:199px; font-size:80px; font-weight:800; color:#3A3A3A">P = I × V</div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <path d="M1234 515 H1297" stroke="#3A3A3A" stroke-width="9"/>
+      <rect x="1298" y="411" width="568" height="210" rx="36" fill="#F4F4F4" stroke="#3A3A3A" stroke-width="4"/>
+      <g fill="#EDEDED" stroke="#3A3A3A" stroke-width="3">
+        <circle cx="1398" cy="515" r="58"/><circle cx="1541" cy="515" r="58"/><circle cx="1685" cy="515" r="58"/>
+      </g>
+      <g fill="#ABABAB"><rect x="1388" y="457" width="20" height="10"/><rect x="1388" y="564" width="20" height="10"/><rect x="1531" y="457" width="20" height="10"/><rect x="1531" y="564" width="20" height="10"/><rect x="1675" y="457" width="20" height="10"/><rect x="1675" y="564" width="20" height="10"/></g>
+      <g fill="#333"><circle cx="1522" cy="515" r="10"/><circle cx="1561" cy="515" r="10"/><circle cx="1666" cy="515" r="10"/><circle cx="1705" cy="515" r="10"/></g>
+      <rect x="1352" y="469" width="93" height="93" rx="8" fill="#444"/>
+      <rect x="1757" y="474" width="68" height="84" rx="8" fill="#A31F34"/>
+      <path d="M1398 562 V893 H1493" fill="none" stroke="#A31F34" stroke-width="7"/>
+      <!-- iron (line art) -->
+      <g fill="none" stroke="#3A3A3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M1500 793 L1552 812"/>
+        <path d="M1513 931 H1744 L1736 913 H1520 Z"/>
+        <path d="M1520 913 L1530 836 C1532 818 1545 806 1565 808 L1648 820 C1662 816 1674 826 1670 838 L1734 912"/>
+        <path d="M1535 864 L1545 840 C1548 834 1554 832 1560 832 L1638 840 C1646 842 1650 850 1644 856 L1630 870 L1540 870 C1535 870 1533 868 1535 864 Z"/>
+        <path d="M1578 858 C1582 846 1608 846 1614 858"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 3 · Soal: berapa lama mengisi baterai 5.000 mAh dengan charger 5 V 3 A -->
+  <section class="slide cream" id="soal-charger">
+    <div class="eyeb">Soal</div>
+    <p class="a para" style="left:124px; top:166px; width:930px">Joko memakai HP Xiaomi dengan baterai <span style="color:#111">5.000 mAh</span>. Ia mengisinya dari kosong dengan charger bawaan yang tertulis <span style="color:#111">5 V dan 3 A</span>.</p>
+    <p class="a q" style="left:124px; top:436px; width:960px">Berapa lama waktu yang dibutuhkan untuk mengisi penuh baterai?</p>
+    <div class="a" style="left:124px; top:636px; font-size:33px; font-weight:650; color:#5C5C5C; letter-spacing:.01em">CHARGER</div>
+    <div class="a" style="left:124px; top:701px; font-size:80px; font-weight:800; color:#111">5 V</div>
+    <div class="a" style="left:124px; top:816px; font-size:80px; font-weight:800; color:#111">3 A</div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <path d="M373 789 H505" stroke="#A31F34" stroke-width="4"/><circle cx="511" cy="789" r="11" fill="#A31F34"/>
+      <rect x="611" y="613" width="23" height="52" rx="3" fill="#B5B9C1"/><rect x="699" y="613" width="23" height="52" rx="3" fill="#B5B9C1"/>
+      <rect x="552" y="676" width="264" height="254" rx="40" fill="#DDE0E5"/>
+      <rect x="535" y="661" width="264" height="254" rx="40" fill="#fff" stroke="#DDE0E5" stroke-width="3"/>
+      <rect x="565" y="688" width="203" height="10" rx="5" fill="#EEF0F2"/>
+      <circle cx="745" cy="723" r="9" fill="#4CC38A"/>
+      <rect x="629" y="832" width="75" height="27" fill="#222326"/>
+      <rect x="637" y="858" width="60" height="58" fill="#C7CBD1"/>
+      <rect x="629" y="912" width="75" height="63" rx="8" fill="#222326"/>
+      <path d="M666 975 V1023 H1536 V1000" fill="none" stroke="#222326" stroke-width="13"/>
+      <circle cx="1101" cy="1023" r="37" fill="#A31F34" stroke="#F3F0EA" stroke-width="8"/>
+      <path d="M1106 1003 L1094 1025 H1103 L1097 1043 L1110 1019 H1101 Z" fill="none" stroke="#F6C2CA" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- phone -->
+      <rect x="1340" y="97" width="426" height="880" rx="76" fill="#DADDE3"/>
+      <rect x="1322" y="80" width="428" height="880" rx="76" fill="#222326"/>
+      <rect x="1345" y="101" width="383" height="837" rx="60" fill="#2B2E35"/>
+      <rect x="1496" y="123" width="80" height="20" rx="5" fill="#141518"/>
+      <rect x="1510" y="958" width="52" height="48" rx="6" fill="#222326"/>
+      <g fill="none" stroke="#45C08A" stroke-width="4" stroke-linejoin="round"><rect x="1441" y="333" width="169" height="95" rx="6"/><path d="M1610 366 H1630 V397 H1610"/></g>
+      <path d="M1532 320 L1500 398 H1524 L1530 452 L1559 375 H1536 Z" fill="#2B2E35" stroke="#45C08A" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="1397" y="758" width="278" height="20" rx="5" fill="#3A3E47"/><rect x="1397" y="758" width="16" height="20" rx="4" fill="#45C08A"/>
+      <text x="1536" y="230" text-anchor="middle" font-size="33" fill="#AEB3BA">Mengisi daya</text>
+      <text x="1536" y="630" text-anchor="middle" font-size="118" font-weight="800" fill="#fff">0%</text>
+      <text x="1536" y="705" text-anchor="middle" font-size="33" fill="#AEB3BA">Baterai 5.000 mAh</text>
+      <text x="1536" y="889" text-anchor="middle" font-size="36" font-weight="750" fill="#fff">HP Xiaomi</text>
+    </svg>
+  </section>
+
+  <!-- 4 · Jawaban: 19 Wh / 15 W ≈ 1,3 jam -->
+  <section class="slide" id="jawab-charger">
+    <h2 class="ttl">Baterai terisi penuh dalam sekitar 1,3 jam</h2>
+    <div class="lk" style="top:278px"><div class="n">1</div><div class="l">Energi baterai, tegangan 3,8 V</div><div class="f">5 Ah × 3,8 V</div><div class="res white">19 Wh</div></div>
+    <div class="lk" style="top:491px" data-step="1"><div class="n">2</div><div class="l">Daya charger</div><div class="f">P = 3 A × 5 V</div><div class="res white">15 W</div></div>
+    <div class="lk" style="top:704px" data-step="2"><div class="n">3</div><div class="l">Waktu pengisian</div><div class="f">t = E / P = 19 Wh / 15 W</div><div class="res maroon">1,3 jam</div></div>
+    <div class="lk-line" style="top:410px; height:125px" data-step="1"></div>
+    <div class="lk-line" style="top:623px; height:125px" data-step="2"></div>
+  </section>
+
+  <!-- 5 · Bagian berikutnya: Hukum Ohm -->
+  <section class="slide section" id="bagian-ohm">
+    <div class="sec">
+      <div class="eyebrow">Bagian berikutnya</div>
+      <h1>Hukum Ohm</h1>
+      <p>Hubungan antara arus, tegangan, dan hambatan</p>
+    </div>
+  </section>
+
+  <!-- 6 · Tangan kering mendekati stop kontak: apa yang akan terjadi? -->
+  <section class="slide" id="tangan-kering">
+    <img class="full-img" src="img/tangan-kering.jpg" alt="Tangan kering mendekati lubang stop kontak">
+    <div class="pill-q">Apa yang akan terjadi?</div>
+  </section>
+
+  <!-- 7 · Tangan basah (crossfade dari tangan kering slide 6) -->
+  <section class="slide" id="tangan-basah">
+    <img class="full-img" src="img/tangan-kering.jpg" alt="">
+    <img class="full-img wet" src="img/tangan-basah.jpg" alt="Tangan basah meneteskan air mendekati lubang stop kontak">
+  </section>
+
+  <!-- 8 · Hukum Ohm: V = I × R -->
+  <section class="slide dark" id="hukum-ohm">
+    <h2 class="a" style="left:124px; top:143px; font-size:96px; font-weight:800; color:#fff; letter-spacing:-0.02em">Hukum Ohm</h2>
+    <div class="a" style="left:124px; top:255px; font-size:44px; color:#AEB3BA">Hubungan antara arus, tegangan, dan hambatan</div>
+    <div class="ohm-big"><span class="pink">V</span><span class="op">=</span><span class="sky">I</span><span class="op">×</span><span class="gold">R</span></div>
+    <div class="lg" style="top:629px"><i style="background:#E87A8C">V</i><b>Tegangan</b><span>volt (V)</span></div>
+    <div class="lg" style="top:752px"><i style="background:#5AA9E6">I</i><b>Arus</b><span>ampere (A)</span></div>
+    <div class="lg" style="top:875px"><i style="background:#F2B53F">R</i><b>Hambatan</b><span>ohm (Ω)</span></div>
+    <div class="ocard" style="top:368px; --bar:#E87A8C" data-step="1"><div class="k">Cari tegangan</div>
+      <div class="e" style="left:340px"><span class="pink">V</span><span>=</span><span class="sky">I</span><span>×</span><span class="gold">R</span></div></div>
+    <div class="ocard" style="top:582px; --bar:#5AA9E6" data-step="2"><div class="k">Cari arus</div>
+      <div class="e" style="left:420px"><span class="sky">I</span><span>=</span><span class="fr"><span class="pink">V</span><span class="gold">R</span></span></div></div>
+    <div class="ocard" style="top:795px; --bar:#F2B53F" data-step="3"><div class="k">Cari hambatan</div>
+      <div class="e" style="left:392px"><span class="gold">R</span><span>=</span><span class="fr"><span class="pink">V</span><span class="sky">I</span></span></div></div>
+  </section>
+
+  <!-- 9 · Analogi air dalam pipa (interaktif: pompa & penyempitan, p2.js) -->
+  <section class="slide" id="pipa-air">
+    <h2 class="ttl" style="top:88px">Listrik mengalir seperti air dalam pipa</h2>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <defs>
+        <clipPath id="pp-clip-a"><rect x="376" y="371" width="501" height="164"/></clipPath>
+        <clipPath id="pp-clip-b"><rect x="1203" y="371" width="609" height="164"/></clipPath>
+        <clipPath id="pp-clip-n"><rect x="883" y="380" width="314" height="146"/></clipPath>
+      </defs>
+      <path class="pp-water" fill="#D3E8F6"/>
+      <g class="pp-arrows-a" clip-path="url(#pp-clip-a)"></g>
+      <g class="pp-arrows-b" clip-path="url(#pp-clip-b)"></g>
+      <g class="pp-arrows-n" clip-path="url(#pp-clip-n)"></g>
+      <path class="pp-wall-top" fill="none" stroke="#404040" stroke-width="6"/>
+      <path class="pp-wall-bot" fill="none" stroke="#404040" stroke-width="6"/>
+      <rect x="858" y="341" width="364" height="224" rx="30" fill="none" stroke="#8A5A12" stroke-width="3" stroke-dasharray="14 9"/>
+      <circle cx="256" cy="453" r="117" fill="#404040"/>
+      <g class="pp-pump"><path d="M282 422 A42 42 0 1 0 288 478" fill="none" stroke="#fff" stroke-width="13"/><path d="M292 405 L292 440 L258 437 Z" fill="#fff"/></g>
+      <g stroke="#BDBDBD" stroke-width="3" stroke-dasharray="3 9"><path d="M256 575 V660"/><path d="M1040 570 V655"/><path d="M1547 545 V660"/></g>
+    </svg>
+    <div class="pcard" style="left:107px; --bar:#A31F34"><div class="l">Pompa</div><div class="t">Tegangan (V)</div><div class="d">mendorong air agar mengalir</div></div>
+    <div class="pcard" style="left:693px; --bar:#8A5A12"><div class="l">Pipa menyempit</div><div class="t" style="color:#855412">Hambatan (R)</div><div class="d">menahan aliran air</div></div>
+    <div class="pcard" style="left:1280px; --bar:#2370B0"><div class="l">Aliran air</div><div class="t">Arus (I)</div><div class="d">jumlah air yang lewat tiap detik</div></div>
+    <div class="ctlbar pp-ctl" style="left:107px; top:985px"></div>
+  </section>
+
+  <!-- 10 · Baterai 6 V dan lampu 3 Ω → I = 2 A (interaktif: slider V dan R, p2.js) -->
+  <section class="slide cool" id="ohm-rangkaian">
+    <h2 class="ttl" style="top:88px">Baterai 6 V dan lampu 3 Ω menghasilkan arus…</h2>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <rect x="107" y="255" width="853" height="735" rx="90" fill="#fff"/>
+      <path d="M213 515 V373 H853 V430 M853 698 V907 H213 V720" fill="none" stroke="#404040" stroke-width="6"/>
+      <path d="M400 373 H605" stroke="#2F7DC0" stroke-width="9"/><path d="M597 348 L665 373 L597 398 Z" fill="#2F7DC0"/>
+      <path d="M470 906 H667" stroke="#2F7DC0" stroke-width="9"/><path d="M470 881 L405 906 L470 931 Z" fill="#2F7DC0"/>
+      <g class="ck-dots dots" fill="#2F7DC0"></g>
+      <text x="532" y="338" text-anchor="middle" font-size="40" font-weight="750" fill="#2370B0">I = ?</text>
+      <!-- battery -->
+      <rect x="197" y="515" width="32" height="20" fill="#C0C0C0"/>
+      <path d="M171 533 H256 V706 Q256 720 242 720 H185 Q171 720 171 706 Z" fill="#404040"/>
+      <rect x="171" y="533" width="85" height="42" fill="#A31F34"/>
+      <path d="M213 546 V564 M204 555 H222" stroke="#fff" stroke-width="4"/>
+      <!-- bulb -->
+      <circle class="ck-glow" cx="853" cy="527" r="107" fill="#FDF1C8"/>
+      <circle class="ck-bulb" cx="853" cy="527" r="63" fill="#FCE38A" stroke="#E0A030" stroke-width="4"/>
+      <path d="M822 548 L840 515 L855 545 L870 512 L885 545" fill="none" stroke="#B8862B" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="821" y="588" width="64" height="20" fill="#A0A4AA"/>
+      <rect x="827" y="612" width="52" height="20" fill="#808489"/>
+      <rect x="833" y="636" width="42" height="62" fill="#A0A4AA"/>
+    </svg>
+    <div class="a vm" style="left:296px; top:556px; font-size:64px; font-weight:800"><span class="ck-v">6</span> V</div>
+    <div class="a" style="left:296px; top:640px; font-size:34px; color:#555">baterai</div>
+    <div class="a vr" style="left:613px; top:556px; font-size:64px; font-weight:800"><span class="ck-r">3</span> Ω</div>
+    <div class="a" style="left:626px; top:640px; font-size:34px; color:#555">lampu</div>
+    <div class="a lab" style="left:1041px; top:331px">Hitung arusnya</div>
+    <div class="a eqs" style="left:1043px; top:470px; font-size:64px">I =</div>
+    <div class="fr" style="left:1205px; top:416px; width:208px; font-size:64px"><span class="vm">V</span><span class="vr">R</span></div>
+    <div class="a eqs" style="left:1043px; top:733px; font-size:64px">I =</div>
+    <div class="fr" style="left:1205px; top:683px; width:262px; font-size:64px"><span class="vm"><span class="ck-v">6</span> V</span><span class="vr"><span class="ck-r">3</span> Ω</span></span></div>
+    <div class="a eqs" style="left:1503px; top:733px; font-size:64px">=</div>
+    <div class="res blue" style="left:1568px; top:711px; width:245px; height:127px; font-size:72px"><span class="ck-i">2</span>&nbsp;A</div>
+    <div class="ctlbar ck-ctl" style="left:1040px; top:878px; flex-direction:column; align-items:flex-start; gap:10px"></div>
+  </section>
+
+  <!-- 11 · Soal: hambatan sistem charger 5 V, 3 A -->
+  <section class="slide cream" id="soal-hambatan-charger">
+    <div class="bx white" style="left:107px; top:352px; width:708px; height:408px; border-radius:44px"></div>
+    <div class="a" style="left:192px; top:472px; font-size:60px; font-weight:800; color:#111">V = 5 V</div>
+    <div class="a" style="left:192px; top:564px; font-size:60px; font-weight:800; color:#111">I = 3 A</div>
+    <svg class="art" viewBox="0 0 1920 1080"><use href="#charger" x="500" y="420" width="240" height="260"/></svg>
+    <div class="rule" style="left:916px; top:389px; height:331px; width:7px"></div>
+    <p class="a bigq" style="left:980px; top:412px; width:860px; font-size:78px">Berapakah <em>hambatan</em> pada sistem charger ini?</p>
+  </section>
+
+  <!-- 12 · Jawaban: R = V / I = 5 V / 3 A ≈ 1,7 Ω -->
+  <section class="slide" id="jawab-hambatan-charger">
+    <div class="bx creamb" style="left:107px; top:210px; width:613px; height:548px; border-radius:70px"></div>
+    <svg class="art" viewBox="0 0 1920 1080"><use href="#charger" x="150" y="218" width="204" height="221"/></svg>
+    <div class="a lab" style="left:386px; top:279px">Diketahui</div>
+    <div class="a" style="left:386px; top:343px; width:280px; white-space:normal; font-size:34px; line-height:38px; color:#666">charger dari soal tadi</div>
+    <div class="a vm" style="left:184px; top:463px; font-size:64px; font-weight:800">V = 5 V</div>
+    <div class="a vb" style="left:184px; top:553px; font-size:64px; font-weight:800">I = 3 A</div>
+    <div class="a" style="left:165px; top:652px; width:495px; height:3px; background:#DDD6C8"></div>
+    <div class="a vr" style="left:184px; top:674px; font-size:46px; font-weight:750">Ditanya:&nbsp; R = ?</div>
+    <div class="a lab" style="left:818px; top:227px; font-size:32px">Rumus</div>
+    <div class="a eqs" style="left:818px; top:332px; font-size:76px">R =</div>
+    <div class="fr" style="left:992px; top:287px; width:208px; font-size:64px"><span class="vm">V</span><span class="vb">I</span></div>
+    <div class="a" style="left:1279px; top:248px; width:2px; height:457px; background:#E3E3E3"></div>
+    <div data-step="1">
+      <div class="a lab" style="left:1352px; top:227px; font-size:32px">Masukkan angka</div>
+      <div class="a eqs" style="left:1352px; top:332px; font-size:76px">R =</div>
+      <div class="fr" style="left:1509px; top:287px; width:262px; font-size:64px"><span class="vm">5 V</span><span class="vb">3 A</span></div>
+    </div>
+    <div data-step="2">
+      <div class="a eqs" style="left:843px; top:578px; font-size:64px">≈</div>
+      <div class="res brown" style="left:939px; top:546px; width:874px; height:148px; font-size:80px; border-radius:30px">R ≈ 1,7 Ω</div>
+    </div>
+    <div class="notebox" style="top:848px; height:139px"></div>
+    <div class="a" style="left:132px; top:875px; font-size:34px; font-weight:750; color:#A31F34">Catatan</div>
+    <div class="a" style="left:132px; top:917px; font-size:34px; color:#444">Hambatan HP saat mengisi berubah-ubah. 1,7 Ω adalah nilai setara untuk charger 5 V dan 3 A.</div>
+  </section>
+
+  <!-- 13 · Simulator /simple-circuit (fajrul.com) -->
+  <section class="slide" id="simulasi">
+    <div class="a" style="left:124px; top:46px; font-size:32px; font-weight:700; color:#A31F34">Simulasi</div>
+    <h2 class="ttl">/simple-circuit</h2>
+    <a class="ext" href="https://fajrul.com/simple-circuit" target="_blank" rel="noopener">Buka di tab baru <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <div class="media" data-embed="https://fajrul.com/simple-circuit" data-poster="img/simple-circuit.jpg" data-label="Main di sini · fajrul.com/simple-circuit"></div>
+  </section>
+
+  <!-- 14 · Bohlam sengaja dibuat berhambatan besar -->
+  <section class="slide dark" id="bohlam-filamen">
+    <svg class="art" viewBox="0 0 1920 1080">
+      <circle cx="453" cy="507" r="347" fill="#2B2720"/>
+      <circle cx="453" cy="507" r="267" fill="#3A3226"/>
+      <circle cx="453" cy="507" r="200" fill="#574A2D"/>
+      <circle cx="453" cy="507" r="160" fill="#FDE38D"/>
+      <rect x="395" y="600" width="117" height="102" fill="#FDE38D"/>
+      <circle cx="453" cy="493" r="93" fill="#FEF3CF"/>
+      <path d="M422 628 L428 522 M486 628 L480 522" stroke="#A07A3A" stroke-width="3.5"/>
+      <path d="M426 522 L440 490 L455 520 L468 490 L482 522" fill="none" stroke="#E07A10" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="389" y="700" width="128" height="25" fill="#B5B9C3"/><rect x="395" y="725" width="117" height="27" fill="#8C929C"/>
+      <rect x="389" y="752" width="128" height="26" fill="#B5B9C3"/><rect x="395" y="778" width="117" height="27" fill="#8C929C"/>
+      <rect x="421" y="805" width="64" height="27" rx="6" fill="#3E4046"/>
+      <path d="M490 494 L549 305" stroke="#A5A5A5" stroke-width="2.5"/><circle cx="490" cy="494" r="9" fill="#F2B53F"/>
+    </svg>
+    <div class="a" style="left:541px; top:254px; font-size:34px; font-weight:750; color:#F2B53F">Filamen tungsten</div>
+    <h2 class="a" style="left:898px; top:95px; font-size:70px; line-height:83px; font-weight:800; color:#fff; white-space:normal; width:900px">Bohlam sengaja dibuat berhambatan besar</h2>
+    <p class="a" style="left:898px; top:295px; width:860px; white-space:normal; font-size:42px; line-height:52px; color:#C9CDD3">Filamen adalah kawat yang sangat tipis. Arus sulit melewatinya, jadi <b style="color:#F2B53F">hambatannya besar</b> dan filamen berpijar.</p>
+    <div class="dcard"></div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <rect x="933" y="613" width="827" height="58" rx="10" fill="#C87A4A"/>
+      <path d="M933 762 H1760" stroke="#3A3E47" stroke-width="3"/>
+      <rect x="933" y="858" width="827" height="32" rx="5" fill="#5A4524"/><rect x="933" y="869" width="827" height="9" fill="#F7C548"/>
+    </svg>
+    <div class="a" style="left:951px; top:547px; font-size:34px; font-weight:700; color:#9EA3AA">Kabel tembaga</div>
+    <div class="a" style="left:951px; top:691px; font-size:34px; color:#C9CDD3">tebal&nbsp; → &nbsp;hambatan kecil, tetap dingin</div>
+    <div class="a" style="left:951px; top:793px; font-size:34px; font-weight:700; color:#F2B53F">Filamen bohlam</div>
+    <div class="a" style="left:951px; top:909px; font-size:34px; font-weight:700; color:#fff">sangat tipis&nbsp; → &nbsp;hambatan besar, berpijar</div>
+  </section>
+
+  <!-- 15 · Soal: hambatan filamen bohlam 40 W, 220 V -->
+  <section class="slide cream" id="soal-bohlam">
+    <div class="bx white" style="left:118px; top:172px; width:612px; height:663px; border-radius:70px"></div>
+    <svg class="art" viewBox="0 0 1920 1080"><use href="#bulb-ico" x="374" y="231" width="98" height="147"/></svg>
+    <div class="a c lab" style="left:118px; width:612px; top:420px">Bohlam</div>
+    <div class="a c" style="left:118px; width:612px; top:479px; font-size:110px; font-weight:800; color:#404040">40 W</div>
+    <div class="a c vm" style="left:118px; width:612px; top:624px; font-size:60px; font-weight:800">220 V</div>
+    <p class="a" style="left:872px; top:297px; width:910px; white-space:normal; font-size:48px; line-height:60px; color:#474747">Sebuah bohlam bertuliskan 40 W dan 220 V di kemasannya.</p>
+    <div class="rule" style="left:853px; top:491px; height:212px"></div>
+    <p class="a bigq" style="left:925px; top:511px; width:900px; font-size:80px; line-height:95px">Berapakah <em>hambatan</em> filamen bohlam ini?</p>
+  </section>
+
+  <!-- 16 · Jawaban: I = P/V ≈ 0,18 A, R = V/I ≈ 1.210 Ω -->
+  <section class="slide cream" id="jawab-bohlam">
+    <h2 class="ttl" style="top:88px">Bohlam 40 W punya hambatan sekitar 1.210 Ω</h2>
+    <div class="bx white" style="left:107px; top:255px; width:613px; height:737px; border-radius:90px"></div>
+    <svg class="art" viewBox="0 0 1920 1080"><use href="#bulb-ico" x="364" y="315" width="98" height="147"/></svg>
+    <div class="a c lab" style="left:107px; width:613px; top:504px">Bohlam</div>
+    <div class="a c" style="left:107px; width:613px; top:552px; font-size:120px; font-weight:800; color:#404040">40 W</div>
+    <div class="a c vm" style="left:107px; width:613px; top:704px; font-size:64px; font-weight:800">220 V</div>
+    <div class="a c" style="left:107px; width:613px; top:845px; font-size:32px; color:#555">tertulis di kemasan bohlam</div>
+    <div class="a lab" style="left:818px; top:269px">Langkah 1&nbsp;&nbsp; Arus:&nbsp; I = P / V</div>
+    <div class="a eqs" style="left:818px; top:413px; font-size:64px">I =</div>
+    <div class="fr" style="left:971px; top:355px; width:266px; font-size:60px"><span style="color:#404040">40 W</span><span class="vm">220 V</span></div>
+    <div class="a eqs" style="left:1278px; top:416px; font-size:56px">≈</div>
+    <div class="res blue" style="left:1350px; top:384px; width:463px; height:138px; font-size:72px">0,18 A</div>
+    <div class="a" style="left:800px; top:602px; width:1013px; height:3px; background:#DDD6C8"></div>
+    <div data-step="1">
+      <div class="a lab" style="left:818px; top:637px">Langkah 2&nbsp;&nbsp; Hambatan:&nbsp; R = V / I</div>
+      <div class="a eqs" style="left:818px; top:781px; font-size:64px">R =</div>
+      <div class="fr" style="left:971px; top:723px; width:266px; font-size:60px"><span class="vm">220 V</span><span class="vb">0,18 A</span></div>
+      <div class="a eqs" style="left:1278px; top:784px; font-size:56px">≈</div>
+      <div class="res brown" style="left:1350px; top:752px; width:463px; height:138px; font-size:72px">1.210 Ω</div>
+    </div>
+  </section>
+
+  <!-- 17 · Setrika dan penghangat ruangan memakai hambatan besar -->
+  <section class="slide" id="setrika-pemanas">
+    <h2 class="ttl" style="top:68px">Setrika dan pemanas memakai hambatan besar</h2>
+    <div class="bx light" style="left:107px; top:214px; width:826px; height:603px; border-radius:70px"></div>
+    <div class="bx light" style="left:987px; top:214px; width:826px; height:603px; border-radius:70px"></div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <!-- iron -->
+      <ellipse cx="507" cy="665" rx="320" ry="24" fill="#E4E5E8"/>
+      <rect x="299" y="316" width="320" height="37" rx="6" fill="#222326"/>
+      <rect x="325" y="350" width="32" height="78" fill="#222326"/><rect x="565" y="350" width="32" height="78" fill="#222326"/>
+      <path d="M203 445 Q203 423 225 423 H688 Q709 423 709 445 V463 L810 578 H203 Z" fill="#A31F34"/>
+      <circle cx="285" cy="494" r="29" fill="#fff"/><circle cx="285" cy="494" r="12" fill="#A31F34"/>
+      <rect x="192" y="577" width="629" height="43" fill="#9EA3AA"/>
+      <rect x="224" y="585" width="565" height="26" fill="#5A2A1E"/><rect x="235" y="593" width="544" height="11" fill="#FF6A3D"/>
+      <path d="M293 636 V672 M453 636 V672 M613 636 V672" stroke="#FF8A5B" stroke-width="4"/>
+      <path d="M880 306 L802 603" stroke="#C2410C" stroke-width="2.5"/>
+      <!-- room heater -->
+      <ellipse cx="1400" cy="663" rx="307" ry="20" fill="#E4E5E8"/>
+      <rect x="1173" y="640" width="70" height="28" fill="#9EA3AA"/><rect x="1557" y="640" width="70" height="28" fill="#9EA3AA"/>
+      <rect x="1120" y="274" width="560" height="371" rx="80" fill="#D4D8DE"/>
+      <rect x="1152" y="305" width="496" height="277" rx="50" fill="#1F2024"/>
+      <g fill="#5A2A1E"><rect x="1178" y="343" width="443" height="54" rx="8"/><rect x="1178" y="418" width="443" height="54" rx="8"/><rect x="1178" y="493" width="443" height="54" rx="8"/></g>
+      <g fill="#FF6A3D"><rect x="1189" y="360" width="421" height="20" rx="5"/><rect x="1189" y="435" width="421" height="20" rx="5"/><rect x="1189" y="510" width="421" height="20" rx="5"/></g>
+      <path d="M1227 305 V582 M1333 305 V582 M1440 305 V582 M1546 305 V582" stroke="#C9CDD3" stroke-width="2.5"/>
+      <circle cx="1613" cy="612" r="12" fill="#4CC38A"/>
+    </svg>
+    <div class="a" style="left:560px; width:343px; text-align:right; top:249px; font-size:32px; font-weight:750; color:#C2410C">elemen pemanas</div>
+    <div class="a" style="left:168px; top:700px; font-size:44px; font-weight:700; color:#404040">Setrika</div>
+    <div class="a" style="left:1047px; top:700px; font-size:44px; font-weight:700; color:#404040">Penghangat ruangan</div>
+    <div class="notebox" style="top:875px; height:122px; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 60px; font-size:38px; line-height:44px; color:#444">
+      <span>Elemen pemanas dibuat dari kawat nikelin <b style="color:#A31F34">berhambatan besar</b>, sehingga energi listrik berubah menjadi panas.</span>
+    </div>
+  </section>
+
+  <!-- 18 · Soal: arus di tubuh, tangan kering vs basah (220 V) -->
+  <section class="slide cream" id="soal-tangan">
+    <div class="eyeb">Soal</div>
+    <p class="a para" style="left:124px; top:170px; width:780px; line-height:58px">Tangan menyentuh lubang stop kontak <b style="color:#111">220 V</b>. Hambatan tubuh bergantung pada kondisi kulit.</p>
+    <p class="a q" style="left:124px; top:370px; width:740px; line-height:58px">Berapa arus (I) yang mengalir di tubuh pada masing-masing kondisi?</p>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <rect x="125" y="662" width="318" height="320" rx="44" fill="#DCDFE5"/>
+      <rect x="107" y="645" width="318" height="320" rx="44" fill="#fff" stroke="#D5D8DE" stroke-width="3"/>
+      <circle cx="266" cy="805" r="112" fill="#EEF0F4" stroke="#C9CDD5" stroke-width="3"/>
+      <rect x="251" y="699" width="32" height="20" fill="#B5B9C1"/><rect x="251" y="891" width="32" height="22" fill="#B5B9C1"/>
+      <circle cx="216" cy="805" r="19" fill="#1F2024"/><circle cx="317" cy="805" r="19" fill="#1F2024"/>
+    </svg>
+    <div class="a vm" style="left:488px; top:722px; font-size:90px; font-weight:800">220 V</div>
+    <div class="a" style="left:488px; top:835px; font-size:34px; color:#555">stop kontak PLN</div>
+    <div class="hcard" style="left:933px"><div class="nm">Tangan kering</div><div class="sb">hambatan tubuh</div><div class="ohm">20.000 Ω</div><div class="hr"></div><div class="iq">I = ?</div></div>
+    <div class="hcard wet" style="left:1386px"><div class="nm">Tangan basah</div><div class="sb">hambatan tubuh</div><div class="ohm">1.000 Ω</div><div class="hr"></div><div class="iq">I = ?</div></div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <use href="#hand" x="1094" y="238" width="105" height="148" style="color:#6B6B6B"/>
+      <use href="#hand" x="1547" y="238" width="105" height="148" style="color:#A31F34"/>
+      <path d="M1704 218 C1694 236 1683 250 1683 262 C1683 274 1693 280 1704 280 C1715 280 1725 274 1725 262 C1725 250 1714 236 1704 218 Z" fill="none" stroke="#6F8FB0" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <!-- 19 · Jawaban: 11 mA vs 220 mA (20×) -->
+  <section class="slide" id="jawab-tangan">
+    <h2 class="ttl">Tangan basah dialiri arus 20× lebih besar</h2>
+    <div class="bx light" style="left:107px; top:256px; width:799px; height:549px; border-radius:90px"></div>
+    <div class="a" style="left:179px; top:298px; font-size:36px; font-weight:700; color:#5C5C5C">Tangan kering</div>
+    <div class="a eqs" style="left:180px; top:438px; font-size:64px">I =</div>
+    <div class="fr" style="left:331px; top:385px; width:474px; font-size:60px"><span class="vm">220 V</span><span class="vr">20.000 Ω</span></div>
+    <div class="res" style="left:160px; top:634px; width:693px; height:129px; background:#fff; border:3px solid #D5D5D5; color:#404040; font-size:72px; border-radius:20px">11 mA</div>
+    <div data-step="1">
+      <div class="bx" style="left:1013px; top:256px; width:800px; height:549px; border-radius:90px; background:#1F2024"></div>
+      <div class="a" style="left:1085px; top:298px; font-size:36px; font-weight:700; color:#F28B8B">Tangan basah</div>
+      <div class="a eqs" style="left:1086px; top:438px; font-size:64px; color:#fff">I =</div>
+      <div class="fr" style="left:1237px; top:385px; width:475px; font-size:60px"><span style="color:#F28B8B; border-color:#fff">220 V</span><span style="color:#F2B53F">1.000 Ω</span></div>
+      <div class="res maroon" style="left:1067px; top:634px; width:693px; height:129px; font-size:72px; border-radius:20px">220 mA</div>
+    </div>
+    <div data-step="2">
+      <svg class="art" viewBox="0 0 1920 1080"><circle cx="960" cy="533" r="90" fill="#A31F34" stroke="#fff" stroke-width="10"/><text x="960" y="549" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">20×</text></svg>
+      <div class="bx" style="left:107px; top:848px; width:1706px; height:139px; border-radius:30px; background:#F7ECEE"></div>
+      <div class="a" style="left:132px; top:895px; font-size:36px; color:#444">Air menurunkan hambatan kulit 20×, sehingga arus naik 20×: dari <b style="color:#A31F34">11 mA menjadi 220 mA</b>.</div>
+    </div>
+  </section>
+
+  <!-- 20 · Tabel efek arus pada tubuh (interaktif: hitung arus & sorot baris, p2.js) -->
+  <section class="slide" id="bahaya-arus">
+    <h2 class="ttl" style="top:88px">Arus 50 mA ke atas berpotensi mematikan</h2>
+    <div class="a" style="left:124px; top:231px; font-size:32px; font-weight:700; color:#5C5C5C">Efek arus listrik pada tubuh (AC 50–60 Hz)</div>
+    <div class="dtab">
+      <div class="k" style="background:#F5D6DC; color:#333">&lt; 1 mA</div><div class="d">Hampir tidak terasa, kesemutan ringan</div>
+      <div class="k" style="background:#E8B1BA; color:#333">1–5 mA</div><div class="d">Sengatan terasa, sedikit kejang otot</div>
+      <div class="k" style="background:#D98894; color:#222">5–20 mA</div><div class="d">Otot berkontraksi kuat, nyeri, sulit melepas</div>
+      <div class="k" style="background:#B4475A; color:#fff">20–50 mA</div><div class="d">Kontraksi parah, sulit bernapas</div>
+      <div class="k" style="background:#A31F34; color:#fff">50–100 mA</div><div class="d bad">Fibrilasi ventrikel, berpotensi fatal</div>
+      <div class="k" style="background:#6F1420; color:#fff">&gt; 100 mA</div><div class="d bad">Henti jantung, luka bakar serius</div>
+    </div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <path d="M1377 549 L1410 539 L1404 549 L1410 559 Z" fill="#666"/><path d="M1404 549 H1419" stroke="#666" stroke-width="3"/>
+      <path d="M1377 869 L1412 857 L1406 869 L1412 881 Z" fill="#A31F34"/>
+    </svg>
+    <div class="tag dry" style="top:490px"><span class="tg-s">Tangan kering</span><span class="tg-v">11 mA</span></div>
+    <div class="tag wet" style="top:811px"><span class="tg-s">Tangan basah</span><span class="tg-v">220 mA</span></div>
+    <div class="ctlbar ba-ctl" style="left:107px; top:950px"></div>
+  </section>
+
+  <!-- 21 · Sandal karet menambah hambatan di jalur arus -->
+  <section class="slide" id="sandal">
+    <h2 class="ttl" style="top:88px">Sandal karet menambah hambatan di jalur arus</h2>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <defs>
+        <g id="orang">
+          <circle cx="552" cy="384" r="48" fill="#E8B896"/>
+          <rect x="290" y="464" width="215" height="36" fill="#6F7682"/>
+          <rect x="600" y="464" width="32" height="186" rx="6" fill="#6F7682"/>
+          <rect x="494" y="437" width="117" height="246" rx="22" fill="#6F7682"/>
+          <rect x="509" y="676" width="38" height="196" fill="#3A3F4C"/><rect x="557" y="676" width="38" height="196" fill="#3A3F4C"/>
+          <rect x="494" y="870" width="56" height="20" rx="4" fill="#E8B896"/><rect x="552" y="870" width="59" height="20" rx="4" fill="#E8B896"/>
+          <circle cx="277" cy="482" r="21" fill="#E8B896"/>
+          <rect x="149" y="442" width="113" height="113" rx="16" fill="#fff" stroke="#C9CDD5" stroke-width="3"/>
+          <circle cx="184" cy="495" r="11" fill="#1F2024"/><circle cx="227" cy="495" r="11" fill="#1F2024"/>
+        </g>
+      </defs>
+      <path d="M107 330 Q107 240 197 240 H843 Q933 240 933 330 V992 H107 Z" fill="#F7ECEE"/>
+      <path d="M987 330 Q987 240 1077 240 H1723 Q1813 240 1813 330 V992 H987 Z" fill="#E8F3EE"/>
+      <rect x="107" y="892" width="826" height="100" fill="#D9D3C3"/>
+      <rect x="987" y="892" width="826" height="100" fill="#D9D3C3"/>
+      <use href="#orang"/>
+      <use href="#orang" x="880"/>
+      <rect x="1357" y="880" width="150" height="27" rx="4" fill="#2F7DC0"/>
+      <!-- current path -->
+      <path d="M293 482 H530 V880" fill="none" stroke="#E0283C" stroke-width="8"/>
+      <path d="M507 810 L530 880 L553 810 Z M530 880 V910" fill="#E0283C" stroke="#E0283C" stroke-width="6"/>
+      <path d="M507 905 L530 975 L553 905 Z" fill="#E0283C"/>
+      <path d="M1173 482 H1410 V875" fill="none" stroke="#E0283C" stroke-width="8"/>
+      <path d="M1410 914 V964" stroke="#E0283C" stroke-width="3" stroke-dasharray="6 8"/>
+      <path d="M1528 800 L1507 880" stroke="#1E6B45" stroke-width="2.5"/>
+    </svg>
+    <div class="a" style="left:168px; top:268px; font-size:40px; font-weight:750; color:#A31F34">Tanpa sandal</div>
+    <div class="a" style="left:172px; top:565px; font-size:34px; font-weight:750; color:#A31F34">220 V</div>
+    <div class="a" style="left:671px; top:550px; font-size:34px; color:#444; line-height:38px">tubuh<br><b>1.000 Ω</b></div>
+    <div class="a" style="left:168px; top:817px; font-size:32px; font-weight:750; color:#A31F34; line-height:38px">arus besar<br>mengalir ke tanah</div>
+    <div class="a" style="left:700px; width:198px; text-align:right; top:925px; font-size:30px; color:#555">lantai / tanah</div>
+    <div class="a" style="left:1048px; top:268px; font-size:40px; font-weight:750; color:#1E6B45">Pakai sandal karet</div>
+    <div class="a" style="left:1052px; top:565px; font-size:34px; font-weight:750; color:#A31F34">220 V</div>
+    <div class="a" style="left:1551px; top:550px; font-size:34px; color:#444; line-height:38px">tubuh<br><b>1.000 Ω</b></div>
+    <div class="a" style="left:1048px; top:817px; font-size:32px; font-weight:750; color:#1E6B45; line-height:38px">sandal menahan<br>arus</div>
+    <div class="a" style="left:1552px; top:767px; font-size:34px; color:#1E6B45; line-height:38px">sandal<br><b>1.000.000 Ω</b></div>
+    <div class="a" style="left:1580px; width:198px; text-align:right; top:925px; font-size:30px; color:#555">lantai / tanah</div>
+  </section>
+
+  <!-- 22 · Dengan sandal: R total 1.001.000 Ω → I ≈ 0,22 mA -->
+  <section class="slide cream" id="jawab-sandal">
+    <h2 class="ttl" style="top:88px">Dengan sandal, arus turun menjadi 0,22 mA</h2>
+    <div class="a lab" style="left:124px; top:245px; font-weight:700">Langkah 1&nbsp;&nbsp; Hambatan total (seri: dijumlahkan)</div>
+    <div class="bx white" style="left:107px; top:310px; width:426px; height:148px; border-radius:30px"></div>
+    <div class="a c" style="left:107px; width:426px; top:331px; font-size:32px; color:#444">Tubuh</div>
+    <div class="a c" style="left:107px; width:426px; top:377px; font-size:50px; font-weight:800; color:#404040">1.000 Ω</div>
+    <div class="a c eqs" style="left:545px; width:70px; top:347px; font-size:60px">+</div>
+    <div class="bx" style="left:629px; top:310px; width:507px; height:148px; border-radius:30px; background:#E8F3EE; border:3px solid #1E6B45"></div>
+    <div class="a c vg" style="left:629px; width:507px; top:331px; font-size:32px">Sandal karet</div>
+    <div class="a c vg" style="left:629px; width:507px; top:377px; font-size:50px; font-weight:800">1.000.000 Ω</div>
+    <div class="a c eqs" style="left:1148px; width:70px; top:347px; font-size:60px">=</div>
+    <div class="bx" style="left:1232px; top:310px; width:581px; height:148px; border-radius:30px; background:#404040"></div>
+    <div class="a c" style="left:1232px; width:581px; top:331px; font-size:32px; color:#E0E0E0">Total</div>
+    <div class="a c" style="left:1232px; width:581px; top:377px; font-size:50px; font-weight:800; color:#fff">1.001.000 Ω</div>
+    <div class="a" style="left:107px; top:505px; width:1706px; height:3px; background:#E0DACB"></div>
+    <div data-step="1">
+      <div class="a lab" style="left:124px; top:539px; font-weight:700">Langkah 2&nbsp;&nbsp; Arus yang mengalir</div>
+      <div class="a eqs" style="left:124px; top:668px; font-size:64px">I =</div>
+      <div class="fr" style="left:277px; top:612px; width:448px; font-size:64px"><span class="vm">220 V</span><span style="color:#404040">1.001.000 Ω</span></div>
+      <div class="a eqs" style="left:770px; top:676px; font-size:56px">≈</div>
+      <div class="res green" style="left:843px; top:640px; width:399px; height:138px; font-size:72px">0,22 mA</div>
+    </div>
+    <div data-step="2">
+      <div class="bx white" style="left:1318px; top:549px; width:495px; height:272px; border-radius:40px"></div>
+      <div class="a" style="left:1373px; top:579px; font-size:36px; color:#555">Tanpa sandal&nbsp; <b style="color:#A31F34; text-decoration:line-through; text-decoration-thickness:3px">220 mA</b></div>
+      <div class="a" style="left:1373px; top:655px; font-size:38px; font-weight:750; color:#333">1.000× lebih kecil</div>
+      <div class="a" style="left:1373px; top:734px; font-size:36px; color:#555">Pakai sandal&nbsp; <b style="color:#1E6B45">0,22 mA</b></div>
+    </div>
+    <div class="bx" style="left:107px; top:853px; width:1706px; height:134px; border-radius:30px; background:#fff"></div>
+    <p class="a" style="left:132px; top:877px; width:1590px; white-space:normal; font-size:36px; line-height:42px; color:#444"><b style="color:#1E6B45">0,22 mA</b> berada di bawah 1 mA: hampir tidak terasa. Angka 1.000.000 Ω adalah perkiraan untuk sandal karet yang kering.</p>
+  </section>
+
+  <!-- 23 · Soal: aki 12 V dihubungkan obeng 0,01 Ω -->
+  <section class="slide cream" id="soal-obeng">
+    <div class="eyeb">Soal</div>
+    <p class="a para" style="left:124px; top:179px; width:780px">Kutub positif dan negatif aki mobil <b>12 V</b> dihubungkan dengan sebuah obeng logam. Hambatan obeng hanya <span style="white-space:nowrap"><b>0,01 Ω</b>.</span></p>
+    <p class="a q" style="left:124px; top:541px; width:800px">Berapa arus (I) yang mengalir melalui obeng?</p>
+    <div class="res maroon" style="left:107px; top:779px; width:799px; height:138px; font-size:44px; font-weight:750">Jangan dicoba: berbahaya</div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <ellipse cx="1397" cy="928" rx="373" ry="26" fill="#E3DED0"/>
+      <rect x="1125" y="403" width="75" height="62" fill="#9EA3AA"/><rect x="1579" y="403" width="75" height="62" fill="#9EA3AA"/>
+      <ellipse cx="1162" cy="403" rx="42" ry="17" fill="#D63B3B"/><ellipse cx="1616" cy="403" rx="42" ry="17" fill="#1F2024"/>
+      <rect x="1024" y="464" width="736" height="74" rx="14" fill="#393B42"/>
+      <path d="M1162 492 V516 M1150 504 H1174" stroke="#F08A96" stroke-width="5"/><path d="M1604 504 H1628" stroke="#fff" stroke-width="5"/>
+      <rect x="1040" y="523" width="705" height="394" rx="100" fill="#2B2C31"/>
+      <rect x="1173" y="592" width="437" height="240" rx="44" fill="#F2B544"/>
+      <text x="1392" y="708" text-anchor="middle" font-size="112" font-weight="800" fill="#222" letter-spacing="-2">12 V</text>
+      <text x="1392" y="778" text-anchor="middle" font-size="34" font-weight="750" fill="#222">AKI MOBIL</text>
+      <!-- screwdriver -->
+      <rect x="1060" y="366" width="24" height="20" fill="#9EA3AA"/>
+      <rect x="1075" y="363" width="590" height="26" fill="#C5C9D1" stroke="#9EA3AA" stroke-width="2"/>
+      <rect x="1652" y="350" width="30" height="53" fill="#404040"/>
+      <rect x="1670" y="342" width="270" height="68" rx="12" fill="#A31F34"/>
+      <path d="M1720 352 V398 M1763 352 V398 M1806 352 V398 M1849 352 V398" stroke="#7A1527" stroke-width="6"/>
+      <polygon points="1162,304 1173,322 1195,317 1190,339 1208,350 1190,361 1195,383 1173,378 1162,396 1151,378 1129,383 1134,361 1116,350 1134,339 1129,317 1151,322" fill="#FFD54A" stroke="#F2A516" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="1616,329 1627,347 1649,342 1644,364 1662,375 1644,386 1649,408 1627,403 1616,421 1605,403 1583,408 1588,386 1570,375 1588,364 1583,342 1605,347" fill="#FFD54A" stroke="#F2A516" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <div class="bx" style="left:1205px; top:197px; width:455px; height:92px; border-radius:16px; background:#fff; border:4px solid #A31F34; display:flex; align-items:center; justify-content:center; gap:20px; font-size:36px; color:#444">Obeng logam <b style="color:#A31F34; font-weight:800">0,01 Ω</b></div>
+  </section>
+
+  <!-- 24 · Video: percikan api aki yang dihubung-singkat (YouTube) -->
+  <section class="slide dark" id="video-aki">
+    <div class="media" data-yt="xESCXFz8ZQE" data-poster="img/percikan-aki.jpg" data-label="Putar video"></div>
+  </section>
+
+  <!-- 25 · Jawaban: I = 12 V / 0,01 Ω = 1.200 A -->
+  <section class="slide dark" id="jawab-obeng">
+    <h2 class="ttl" style="top:88px">Arus lewat obeng mencapai 1.200 A</h2>
+    <div class="a" style="left:235px; top:267px; font-size:40px; font-weight:750; color:#9A9EA5">I = V / R</div>
+    <div class="a eqs" style="left:235px; top:428px; font-size:80px">I =</div>
+    <div class="fr" style="left:435px; top:350px; width:485px; font-size:80px"><span style="color:#F28B8B">12 V</span><span style="color:#F2B53F">0,01 Ω</span></div>
+    <div class="a eqs" style="left:976px; top:428px; font-size:80px">=</div>
+    <div data-step="1">
+      <div class="a" style="left:228px; top:606px; font-size:180px; font-weight:800; color:#FFD54A; letter-spacing:-0.01em">1.200 A</div>
+      <div class="a" style="left:235px; top:830px; font-size:50px; color:#9A9EA5"><b style="color:#fff; font-weight:800">400×</b> arus charger HP (3 A)</div>
+    </div>
+  </section>
+
+  <!-- 26 · Soal: memegang kutub aki 12 V dengan tangan kering -->
+  <section class="slide cream" id="soal-aki-tangan">
+    <div class="eyeb">Soal</div>
+    <svg class="art" viewBox="0 0 1920 1080">
+      <use href="#aki" x="0" y="0" width="1920" height="1080"/>
+      <use href="#hand" x="219" y="185" width="70" height="100" transform="rotate(180 254 235)" style="color:#6B6B6B"/>
+      <use href="#hand" x="565" y="185" width="70" height="100" transform="rotate(180 600 235)" style="color:#6B6B6B"/>
+    </svg>
+    <p class="a para" style="left:872px; top:181px; width:950px">Aki mobil punya tegangan 12 V. Kamu memegang kutub + dan − dengan kedua tangan.</p>
+    <div class="bx white" style="left:855px; top:416px; width:958px; height:187px; border-radius:40px"></div>
+    <div class="a c lab" style="left:855px; width:958px; top:441px; font-weight:700">Tangan kering, hambatan tubuh</div>
+    <div class="a c" style="left:855px; width:958px; top:500px; font-size:64px; font-weight:800; color:#404040">20.000 Ω</div>
+    <div class="rule" style="left:853px; top:683px; height:219px"></div>
+    <div class="a" style="left:915px; top:679px; font-size:100px; font-weight:800; color:#A31F34; letter-spacing:-0.01em">Apakah aman?</div>
+    <p class="a" style="left:915px; top:816px; width:690px; white-space:normal; font-size:38px; line-height:44px; color:#555">Hitung arusnya, lalu cocokkan dengan tabel bahaya arus.</p>
+  </section>
+
+  <!-- 27 · Jawaban: 12 V / 20.000 Ω = 0,6 mA, hampir tidak terasa -->
+  <section class="slide cool" id="jawab-aki-tangan">
+    <h2 class="ttl" style="top:88px">Aki 12 V hanya mengalirkan arus kecil ke tubuh</h2>
+    <svg class="art" viewBox="0 0 1920 1080"><use href="#aki" x="0" y="0" width="1920" height="1080"/></svg>
+    <div class="bx white" style="left:827px; top:443px; width:986px; height:298px; border-radius:60px"></div>
+    <div class="a" style="left:888px; top:471px; font-size:36px; font-weight:700; color:#5C5C5C">Tangan kering</div>
+    <div class="a eqs" style="left:888px; top:573px; font-size:56px">I =</div>
+    <div class="fr" style="left:1024px; top:524px; width:421px; font-size:56px"><span class="vm">12 V</span><span style="color:#404040">20.000 Ω</span></div>
+    <div class="res green" style="left:1483px; top:544px; width:293px; height:117px; font-size:64px; border-radius:20px">0,6 mA</div>
+    <div class="a c" style="left:1440px; width:380px; top:677px; font-size:30px; color:#555">hampir tidak terasa</div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/js/deck.js"></script>
+<script src="../assets/js/viz.js"></script>
+<script src="js/p2.js"></script>
+</body>
+</html>

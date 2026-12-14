@@ -1,0 +1,191 @@
+/* =========================================================
+   P2 · Hukum Ohm dalam Rangkaian Listrik
+   Slides are laid out on the 1920 × 1080 canvas with the same
+   coordinates as the Google Slides original: text is absolutely
+   placed (.a), drawings live in a full-size SVG (svg.art).
+   ========================================================= */
+:root {
+  --p2-ink: #404040;      /* headings / dark text */
+  --p2-txt: #474747;      /* body text */
+  --p2-soft: #5C5C5C;     /* labels */
+  --p2-blue: #2370B0;     /* I (arus) on light slides */
+  --p2-blue-box: #236BA4;
+  --p2-brown: #855412;    /* R (hambatan) */
+  --p2-green: #1E6B45;
+  --p2-light: #F4F4F4;
+  --p2-cream: #F3F0EA;
+  --p2-line: #E5E0D5;
+  --p2-dark: #1F2024;
+  --p2-dark-card: #2A2D34;
+}
+
+/* Google Slides renders Inter without optical sizing: keep the text width of the original */
+#deck { font-optical-sizing: none; }
+
+.slide.cream { background: var(--p2-cream); }
+.slide.cool  { background: #EEF0F4; }
+.slide.dark  { background: var(--p2-dark); }
+
+/* absolutely placed text block (coordinates in canvas px) */
+.slide .a { position: absolute; line-height: 1.2; color: var(--p2-txt); white-space: nowrap; }
+.c { text-align: center; }
+svg.art { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; overflow: visible; pointer-events: none; }
+svg.art text { font-family: var(--font); }
+
+/* slide headline (same size on every content slide) */
+.slide .ttl { position: absolute; left: 124px; top: 94px; font-size: 77px; font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; color: var(--p2-ink); white-space: nowrap; }
+.slide.dark .ttl { color: #fff; }
+.slide .eyeb { position: absolute; left: 124px; top: 86px; font-size: 38px; font-weight: 750; color: var(--maroon); line-height: 1.2; }   /* "Soal" */
+
+/* paragraph styles */
+.slide .para { font-size: 52px; font-weight: 400; line-height: 60px; color: var(--p2-txt); white-space: normal; }
+.slide .para b { font-weight: 750; color: var(--maroon); }
+.slide .q { font-size: 52px; font-weight: 750; line-height: 60px; color: var(--p2-ink); white-space: normal; }
+.slide .lab { font-size: 34px; font-weight: 650; color: var(--p2-soft); }
+.slide .vm { color: var(--maroon); } .slide .vb { color: var(--p2-blue); } .slide .vr { color: var(--p2-brown); } .slide .vg { color: var(--p2-green); }
+
+/* boxes */
+.bx { position: absolute; border-radius: 36px; }
+.bx.light { background: var(--p2-light); }
+.bx.white { background: #fff; border: 3px solid var(--p2-line); }
+.bx.creamb { background: var(--p2-cream); }
+.res { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 24px; font-weight: 800; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.res.blue { background: var(--p2-blue-box); } .res.brown { background: var(--p2-brown); } .res.green { background: var(--p2-green); } .res.maroon { background: var(--maroon); }
+.res.white { background: #fff; color: var(--maroon); }
+.notebox { position: absolute; left: 107px; width: 1706px; background: #F8EDEF; border: 3px solid var(--maroon); border-radius: 30px; }
+
+/* fractions: .fr is placed by its box; numerator gets the bar */
+.fr { position: absolute; display: flex; flex-direction: column; align-items: center; font-weight: 800; white-space: nowrap; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 5px solid var(--p2-ink); align-self: stretch; text-align: center; padding-bottom: .12em; }
+.fr > span:last-child { padding-top: .22em; }
+.slide.dark .fr > span:first-child { border-color: #fff; }
+.slide .eqs { font-weight: 800; color: var(--p2-ink); white-space: nowrap; }
+.slide.dark .slide .eqs, .slide.dark .eqs { color: #fff; }
+
+/* question layout: maroon rule + big question */
+.rule { position: absolute; width: 10px; background: var(--maroon); }
+.slide .bigq { font-size: 76px; font-weight: 750; line-height: 92px; color: var(--p2-ink); white-space: normal; letter-spacing: -0.005em; }
+.slide .bigq em { font-style: normal; color: var(--maroon); }
+
+/* ---------- 1 · title (sub in bold like the original) ---------- */
+#judul h1 { top: 414px; font-size: 112px; letter-spacing: -0.025em; }
+#judul .sub { top: 538px; font-weight: 700; font-size: 76px; letter-spacing: -0.01em; }
+
+/* ---------- 2 · materi sebelumnya ---------- */
+.mcard { position: absolute; left: 107px; width: 1093px; height: 143px; background: var(--p2-light); border-radius: 30px; display: flex; flex-direction: column; justify-content: center; padding-left: 189px; }
+.mcard .k { font-size: 44px; font-weight: 700; color: var(--p2-ink); line-height: 1.1; }
+.mcard .d { font-size: 36px; color: var(--p2-soft); line-height: 1.3; }
+.mcard svg { position: absolute; left: 40px; top: 26px; width: 90px; height: 90px; }
+
+/* ---------- 4 · langkah ---------- */
+.lk { position: absolute; left: 107px; width: 1705px; height: 175px; background: var(--p2-light); border-radius: 36px; }
+.lk .n { position: absolute; left: 42px; top: 39px; width: 96px; height: 96px; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; font: 750 42px var(--font); z-index: 2; }
+.lk .l { position: absolute; left: 189px; top: 26px; font-size: 34px; font-weight: 650; color: var(--p2-soft); line-height: 1.2; }
+.lk .f { position: absolute; left: 189px; top: 84px; font-size: 48px; color: var(--p2-txt); line-height: 1.2; }
+.lk .res { left: 1147px; top: 29px; width: 516px; height: 117px; font-size: 62px; border-radius: 20px; }
+.lk .res.white { color: var(--maroon); }
+.lk-line { position: absolute; left: 195px; width: 5px; background: var(--maroon); }
+
+/* ---------- 5 · section rings placed like the original ---------- */
+#bagian-ohm::before { width: 860px; height: 860px; right: -190px; top: 155px; border-color: rgba(255,255,255,.28); border-width: 6px; }
+#bagian-ohm::after  { width: 540px; height: 540px; right: -30px; top: 315px; border-color: rgba(255,255,255,.28); border-width: 6px; }
+#bagian-ohm .sec { right: 760px; }
+#bagian-ohm .sec .eyebrow { color: #F6D9DE; }
+#bagian-ohm .sec p { color: #F6D9DE; }
+
+/* ---------- 6–7 · tangan di stop kontak ---------- */
+.full-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pill-q { position: absolute; left: 377px; top: 807px; width: 1165px; height: 173px; background: #fff; border-radius: 26px; display: grid; place-items: center; font-size: 76px; font-weight: 750; color: #111; }
+/* slide 7: the wet hand fades in over the dry hand of slide 6 */
+#tangan-basah .wet { opacity: 0; }
+#tangan-basah.active .wet { animation: p2-fade 1.6s .35s var(--ease) forwards; }
+@keyframes p2-fade { to { opacity: 1; } }
+body.static #tangan-basah .wet, body.overview #tangan-basah .wet { animation: none; opacity: 1; }
+
+/* ---------- 8 · Hukum Ohm (dark) ---------- */
+.ohm-big { position: absolute; left: 124px; top: 366px; font-size: 166px; font-weight: 800; white-space: nowrap; line-height: 1.2; }
+.ohm-big .op { color: #fff; margin: 0 .18em; }
+.lg { position: absolute; left: 107px; display: flex; align-items: center; height: 90px; }
+.lg i { width: 90px; height: 90px; border-radius: 50%; display: grid; place-items: center; font: 800 40px var(--font); font-style: normal; color: #222; margin-right: 51px; }
+.lg b { font-size: 46px; color: #fff; font-weight: 750; margin-right: 26px; }
+.lg span { font-size: 46px; color: #9A9EA5; }
+.ocard { position: absolute; left: 1120px; width: 693px; height: 185px; background: var(--p2-dark-card); border-radius: 36px; }
+.ocard::before { content: ''; position: absolute; left: 0; top: 32px; bottom: 32px; width: 10px; background: var(--bar); }
+.ocard .k { position: absolute; left: 61px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 38px; color: #C9CDD3; }
+.ocard .e { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 22px; font-size: 58px; font-weight: 800; color: #fff; }
+.ocard .e .fr { position: static; line-height: 1.1; }
+.ocard .e .fr > span:first-child { border-bottom-width: 5px; padding: 0 26px .1em; }
+.ocard .e .fr > span:last-child { padding-top: .16em; }
+.pink { color: #E87A8C; } .sky { color: #5AA9E6; } .gold { color: #F2B53F; }
+
+/* ---------- 9 · pipa air ---------- */
+.pcard { position: absolute; top: 667px; width: 533px; height: 298px; background: var(--p2-light); border-radius: 0 0 44px 44px; border-top: 13px solid var(--bar); }
+.pcard .l { position: absolute; left: 56px; top: 32px; font-size: 32px; font-weight: 650; color: var(--p2-soft); line-height: 1.2; }
+.pcard .t { position: absolute; left: 56px; top: 86px; font-size: 54px; font-weight: 750; color: var(--bar); line-height: 1.2; }
+.pcard .d { position: absolute; left: 56px; top: 177px; right: 40px; font-size: 36px; line-height: 42px; color: var(--p2-txt); }
+
+/* sliders (same look as the P5 decks) */
+.ctlbar { position: absolute; display: flex; gap: 20px; align-items: center; z-index: 5; }
+.vslider { display: inline-flex; align-items: center; gap: 16px; padding: 8px 20px; border: 2px solid #E5E7EB; border-radius: 16px; background: #fff; }
+.vslider .vs-name { font-size: 24px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+.vslider .vs-val { font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; color: var(--ink); white-space: nowrap; }
+.vslider input[type="range"] { -webkit-appearance: none; appearance: none; width: 240px; height: 34px; background: transparent; cursor: pointer; }
+.vslider input[type="range"]::-webkit-slider-runnable-track { height: 10px; border-radius: 10px; background: linear-gradient(90deg, var(--ink) 0 var(--fill, 50%), #E5E7EB var(--fill, 50%) 100%); }
+.vslider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); box-shadow: 0 3px 10px rgba(15,23,42,.2); }
+.vslider input[type="range"]::-moz-range-track { height: 10px; border-radius: 10px; background: #E5E7EB; }
+.vslider input[type="range"]::-moz-range-progress { height: 10px; border-radius: 10px; background: var(--ink); }
+.vslider input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+.vslider.v .vs-val { color: var(--maroon); }
+.vslider.r .vs-val { color: var(--p2-brown); }
+.readout { font-size: 28px; font-weight: 650; color: var(--p2-soft); white-space: nowrap; }
+.readout b { color: var(--p2-blue); font-weight: 800; font-variant-numeric: tabular-nums; }
+.chipset { display: inline-flex; border: 2px solid #D1D5DB; border-radius: 14px; overflow: hidden; background: #fff; }
+.chipset button { font: 650 24px/1 var(--font); padding: 15px 20px; border: 0; background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.chipset button + button { border-left: 2px solid #D1D5DB; }
+.chipset button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* ---------- 10 · baterai + lampu ---------- */
+#ohm-rangkaian .dots { opacity: 0; transition: opacity .4s; }
+#ohm-rangkaian.touched .dots { opacity: 1; }
+
+/* ---------- 13 · simulator ---------- */
+#simulasi .media { position: absolute; left: 120px; top: 232px; width: 1680px; height: 780px; border-radius: 28px; border: 2px solid #E5E7EB; background: #F8F9FB; }
+#simulasi .media .m-poster { opacity: 1; }
+#simulasi .media:hover .m-poster { opacity: .92; }
+#simulasi a.ext { position: absolute; right: 120px; top: 84px; font-size: 36px; padding: 22px 40px; gap: 18px; }
+#simulasi a.ext svg { width: 34px; height: 34px; }
+
+/* ---------- 14 · bohlam (dark) ---------- */
+.dcard { position: absolute; left: 880px; top: 507px; width: 932px; height: 480px; background: var(--p2-dark-card); border-radius: 70px; }
+
+/* ---------- 18 · tangan kering / basah ---------- */
+.hcard { position: absolute; top: 155px; width: 425px; height: 836px; border-radius: 70px; background: #fff; border: 3px solid var(--p2-line); }
+.hcard.wet { background: #F7ECEE; border: 4px solid var(--maroon); }
+.hcard .nm { position: absolute; left: 0; right: 0; top: 302px; text-align: center; font-size: 42px; font-weight: 750; color: var(--p2-ink); }
+.hcard.wet .nm { color: var(--maroon); }
+.hcard .sb { position: absolute; left: 0; right: 0; top: 372px; text-align: center; font-size: 34px; color: var(--p2-soft); }
+.hcard .ohm { position: absolute; left: 0; right: 0; top: 432px; text-align: center; font-size: 66px; font-weight: 800; color: var(--p2-ink); }
+.hcard .hr { position: absolute; left: 50px; right: 50px; top: 579px; height: 3px; background: var(--p2-line); }
+.hcard.wet .hr { background: #E9C3CA; }
+.hcard .iq { position: absolute; left: 76px; right: 76px; top: 636px; height: 120px; border: 4px dashed #555; border-radius: 22px; display: grid; place-items: center; font-size: 56px; font-weight: 800; color: var(--p2-ink); }
+.hcard.wet .iq { border-color: var(--maroon); color: var(--maroon); }
+
+/* ---------- 20 · tabel bahaya arus ---------- */
+.dtab { position: absolute; left: 107px; top: 288px; width: 1253px; display: grid; grid-template-columns: 298px 1fr; row-gap: 11.6px; }
+.dtab > div { height: 95.3px; display: flex; align-items: center; font-size: 38px; }
+.dtab .k { justify-content: center; font-weight: 750; font-size: 40px; }
+.dtab .d { background: var(--p2-light); padding-left: 46px; color: var(--p2-txt); }
+.dtab .d.bad { color: var(--maroon); font-weight: 750; }
+.dtab .hit { box-shadow: 0 0 0 5px #1F2024, 0 10px 26px rgba(0,0,0,.18); position: relative; z-index: 2; }
+.tag { position: absolute; left: 1419px; width: 394px; height: 117px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.12; }
+.tag .tg-s { font-size: 32px; } .tag .tg-v { font-size: 44px; font-weight: 800; }
+.tag.dry { background: #fff; border: 3px solid #C9CDD5; color: var(--p2-txt); }
+.tag.dry .tg-v { color: #333; }
+.tag.wet { background: var(--maroon); color: #fff; }
+
+/* ---------- 21 · sandal ---------- */
+.spanel { position: absolute; top: 240px; width: 826px; height: 752px; border-radius: 90px 90px 0 0; }
+
+/* ---------- 24 · video ---------- */
+#video-aki .media { position: absolute; inset: 0; border-radius: 0; background: #000; }
+#video-aki .media .m-poster { opacity: 1; }

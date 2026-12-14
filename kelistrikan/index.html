@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelistrikan dan Elektronika · Lecture Notes</title>
+  <meta name="description" content="TRM 3003 Kelistrikan dan Elektronika — slide materi kuliah, Fajrul Falah, S.Si, M.Sc.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9fafb;
+      min-height: 100vh;
+      color: #1f2937;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    .back { display: inline-block; font-size: 0.875rem; color: #6b7280; text-decoration: none; margin-bottom: 2rem; }
+    .back:hover { color: #0969da; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    .course-code { font-size: 0.75rem; font-weight: 600; color: #0969da; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    header h1 { font-size: 2rem; font-weight: 700; color: #111827; margin-bottom: 0.5rem; }
+    header p { color: #6b7280; font-size: 1rem; }
+
+    .list { display: grid; gap: 1rem; }
+
+    .card {
+      display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; align-items: center;
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem;
+      text-decoration: none; color: inherit; transition: all 0.2s ease;
+    }
+    .card:hover { border-color: #0969da; box-shadow: 0 4px 12px rgba(9, 105, 218, 0.1); transform: translateY(-2px); }
+
+    .thumb { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #f3f4f6; border: 1px solid #f0f0f0; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .meet { font-size: 0.75rem; font-weight: 600; color: #0969da; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem; }
+    .title { font-size: 1.125rem; font-weight: 600; color: #111827; margin-bottom: 0.35rem; line-height: 1.35; }
+    .desc { font-size: 0.9rem; color: #6b7280; line-height: 1.5; }
+    .arrow { margin-top: 0.6rem; color: #9ca3af; font-size: 0.875rem; }
+    .card:hover .arrow { color: #0969da; }
+
+    .howto { margin-top: 2rem; font-size: 0.875rem; color: #6b7280; line-height: 1.7; text-align: center; }
+    kbd { font: 600 0.75rem 'Inter', sans-serif; background: #fff; border: 1px solid #d1d5db; border-bottom-width: 2px; border-radius: 5px; padding: 0 0.4rem; color: #374151; }
+
+    footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #e5e7eb; color: #9ca3af; font-size: 0.875rem; }
+
+    @media (max-width: 560px) {
+      .container { padding: 2rem 1rem; }
+      header h1 { font-size: 1.5rem; }
+      .card { grid-template-columns: 1fr; gap: 0.9rem; }
+    }
+
+    /* ---------- fullscreen slide player (opens over this page) ---------- */
+    #player { position: fixed; inset: 0; z-index: 100; background: #111214; display: none; }
+    #player.open { display: block; }
+    #player iframe { width: 100%; height: 100%; border: 0; display: block; background: #111214; }
+    body.playing { overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../">← Lecture Notes</a>
+
+    <header>
+      <div class="course-code">TRM 3003</div>
+      <h1>Kelistrikan dan Elektronika</h1>
+      <p>Fajrul Falah, S.Si, M.Sc</p>
+    </header>
+
+    <div class="list">
+      <a class="card" href="p1/">
+        <div class="thumb"><img src="assets/img/thumb-p1.webp" alt="" loading="lazy"></div>
+        <div>
+          <div class="meet">Pertemuan 1</div>
+          <div class="title">Dasar Kelistrikan: Arus, Voltase, Daya, dan Energi</div>
+          <div class="desc">Empat besaran dasar kelistrikan lewat benda sehari-hari: stop kontak, setrika, charger HP, meteran PLN, dan mobil listrik.</div>
+          <div class="arrow">Buka slide →</div>
+        </div>
+      </a>
+
+      <a class="card" href="p2/">
+        <div class="thumb"><img src="assets/img/thumb-p2.webp" alt="" loading="lazy"></div>
+        <div>
+          <div class="meet">Pertemuan 2</div>
+          <div class="title">Hukum Ohm dalam Rangkaian Listrik</div>
+          <div class="desc">Hubungan arus, tegangan, dan hambatan, serta kaitannya dengan keselamatan: tangan basah, sandal karet, dan aki mobil.</div>
+          <div class="arrow">Buka slide →</div>
+        </div>
+      </a>
+
+      <a class="card" href="p3/">
+        <div class="thumb"><img src="assets/img/thumb-p3.webp" alt="" loading="lazy"></div>
+        <div>
+          <div class="meet">Pertemuan 3</div>
+          <div class="title">Rangkaian Seri dan Paralel dalam Listrik</div>
+          <div class="desc">Dua cara menyusun lampu dan baterai: hambatan total, arus tiap cabang, dan susunan baterai.</div>
+          <div class="arrow">Buka slide →</div>
+        </div>
+      </a>
+
+      <a class="card" href="p4/">
+        <div class="thumb"><img src="assets/img/thumb-p4.webp" alt="" loading="lazy"></div>
+        <div>
+          <div class="meet">Pertemuan 4</div>
+          <div class="title">Dari Mana Listrik Kita Berasal? Generator dan Listrik AC/DC</div>
+          <div class="desc">Pembangkit listrik di sekitar Semarang, cara kerja generator (Ørsted dan Faraday), dan perbedaan listrik AC dan DC.</div>
+          <div class="arrow">Buka slide →</div>
+        </div>
+      </a>
+
+      <a class="card" href="p5/">
+        <div class="thumb"><img src="assets/img/thumb-p5.webp" alt="" loading="lazy"></div>
+        <div>
+          <div class="meet">Pertemuan 5</div>
+          <div class="title">Listrik 3 Fasa dan Motor Listrik</div>
+          <div class="desc">Dari stop kontak rumah sampai mesin pabrik: listrik 1 fasa vs 3 fasa, instalasi, dan name plate motor.</div>
+          <div class="arrow">Buka slide →</div>
+        </div>
+      </a>
+    </div>
+
+    <p class="howto">
+      Slide terbuka dalam layar penuh. Tutup dengan tombol <kbd>✕</kbd> di kiri atas untuk kembali ke halaman ini.<br>
+      Di dalam slide: <kbd>→</kbd> / <kbd>Space</kbd> berikutnya · <kbd>←</kbd> sebelumnya · <kbd>F</kbd> layar penuh · <kbd>O</kbd> semua slide · <kbd>H</kbd> bantuan.<br>
+      Di HP, geser ke kiri/kanan atau pakai tombol panah di pojok kanan bawah.
+    </p>
+
+    <footer>
+      Fajrul Falah, S.Si, M.Sc &copy; 2026
+    </footer>
+  </div>
+
+  <div id="player" aria-hidden="true"></div>
+
+  <script>
+  /* Open a meeting's slides over this page, straight into fullscreen.
+     The deck's ✕ button posts {deck:'close'} and we come back here;
+     its own fullscreen toggle posts {deck:'fs'} and we switch fullscreen ↔ windowed.
+     Without JS the cards are plain links to p1/ … p5/. */
+  (function () {
+    const player = document.getElementById('player');
+    let frame = null, current = null;
+
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    function enterFs() {
+      const r = player.requestFullscreen || player.webkitRequestFullscreen;
+      if (r) { try { const p = r.call(player); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    }
+    function exitFs() {
+      if (!isFs()) return;
+      const x = document.exitFullscreen || document.webkitExitFullscreen;
+      if (x) { try { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    }
+    function tell() {
+      if (frame && frame.contentWindow) frame.contentWindow.postMessage({ deck: 'fs-state', on: isFs() }, '*');
+    }
+
+    function open(href, push) {
+      current = href;
+      player.innerHTML = '';
+      frame = document.createElement('iframe');
+      frame.src = href + '#1';
+      frame.title = 'Slide';
+      frame.allow = 'fullscreen; autoplay; encrypted-media; picture-in-picture';
+      frame.setAttribute('allowfullscreen', '');
+      frame.addEventListener('load', () => { frame.focus(); try { frame.contentWindow.focus(); } catch (e) {} tell(); });
+      player.appendChild(frame);
+      player.classList.add('open');
+      player.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('playing');
+      if (push) history.pushState({ deck: href }, '', '#' + href.replace(/\/$/, ''));
+    }
+
+    function close(fromHistory) {
+      if (!current) return;
+      exitFs();
+      player.classList.remove('open');
+      player.setAttribute('aria-hidden', 'true');
+      player.innerHTML = '';
+      frame = null; current = null;
+      document.body.classList.remove('playing');
+      if (!fromHistory && history.state && history.state.deck) history.back();
+    }
+
+    document.querySelectorAll('a.card').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // new tab still works
+        e.preventDefault();
+        enterFs();                                  // must run inside the click to be allowed
+        open(a.getAttribute('href'), true);
+      });
+    });
+
+    window.addEventListener('message', (e) => {
+      const d = e.data || {};
+      if (!frame || e.source !== frame.contentWindow) return;
+      if (d.deck === 'close') close(false);
+      else if (d.deck === 'fs') { isFs() ? exitFs() : enterFs(); }
+    });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, tell));
+
+    // browser Back closes the slides; a link like kelistrikan/#p3 opens them (windowed)
+    window.addEventListener('popstate', () => { if (current) close(true); });
+    const m = location.hash.match(/^#(p[1-9])$/);
+    if (m && document.querySelector('a.card[href="' + m[1] + '/"]')) {
+      history.replaceState(null, '', location.pathname);
+      history.pushState({ deck: m[1] + '/' }, '', '#' + m[1]);
+      open(m[1] + '/', false);
+    }
+  })();
+  </script>
+</body>
+</html>

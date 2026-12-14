@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Pertemuan 1: Dasar Kelistrikan: Arus, Voltase, Daya, dan Energi">
+<title>P1 · Dasar Kelistrikan: Arus, Voltase, Daya, dan Energi</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/kit.css">
+<link rel="stylesheet" href="css/p1.css">
+</head>
+<body>
+
+<!-- line icons used across the deck (stroke = currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 100 100"><path d="M40 6 H66 L54 40 H72 L30 96 L44 54 H28 Z"/></symbol>
+    <symbol id="i-volt" viewBox="0 0 100 100"><path d="M50 10 L93 87 Q95 92 89 92 H11 Q5 92 7 87 Z"/><path d="M54 32 L43 58 H53 L46 80 L62 52 H52 L58 32 Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 100 100"><path d="M50 10 L93 87 Q95 92 89 92 H11 Q5 92 7 87 Z"/><path d="M50 40 V68"/><circle cx="50" cy="78" r="1.2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 100 100"><path d="M12 76 A38 38 0 0 1 88 76"/><path d="M14.3 63 L20.9 65.4 M20.9 51.6 L26.3 56.1 M31 43.1 L34.5 49.2 M43.4 38.6 L44.6 45.5 M56.6 38.6 L55.4 45.5 M69 43.1 L65.5 49.2 M79.1 51.6 L73.7 56.1"/><path d="M45 71 L84 36 L51 78 Z"/></symbol>
+    <symbol id="i-batt" viewBox="0 0 100 100"><rect x="4" y="30" width="80" height="40" rx="3"/><path d="M84 42 H93 V58 H84"/><path d="M14 38 V62 M21 38 V62 M28 38 V62 M35 38 V62 M42 38 V62 M49 38 V62 M56 38 V62 M63 38 V62 M70 38 V62"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 100 100"><path d="M50 8 C34 8 25 20 25 33 C25 46 36 51 38 62 H62 C64 51 75 46 75 33 C75 20 66 8 50 8 Z"/><path d="M38 70 H62 M40 78 H60 M44 86 H56 M47 93 H53"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 100 100"><path d="M6 52 A50 50 0 0 1 96 70 L96 78 H58"/><path d="M14 58 A42 42 0 0 1 90 72"/><path d="M44 84 L8 54 M44 84 L20 36 M44 84 L38 24 M44 84 L58 24 M44 84 L76 34 M44 84 L90 50 M44 84 L96 72"/><path d="M30 76 A16 16 0 0 1 62 80"/><circle cx="44" cy="84" r="9"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 100 100"><path d="M50 84 V10 M41 20 L50 9 L59 20"/><path d="M50 66 L30 48 V40"/><circle cx="30" cy="34" r="6"/><path d="M50 56 L70 40 V30"/><rect x="64" y="18" width="12" height="12"/><circle cx="50" cy="90" r="7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 100 100"><rect x="26" y="4" width="48" height="92" rx="4"/><rect x="31" y="12" width="38" height="76"/><path d="M44 8 H56"/></symbol>
+    <symbol id="i-house" viewBox="0 0 100 100"><path d="M8 48 L50 8 L92 48"/><path d="M18 40 V92 H82 V40"/><path d="M50 78 C38 69 34 62 38 55 C42 49 49 52 50 58 C51 52 58 49 62 55 C66 62 62 69 50 78 Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 100 100"><circle cx="50" cy="56" r="32"/><path d="M50 38 V58 H36"/><path d="M42 18 H58 M50 18 V24"/><path d="M14 30 L26 18 L32 24 L20 36 Z M86 30 L74 18 L68 24 L80 36 Z"/><path d="M30 82 L24 94 M70 82 L76 94"/></symbol>
+    <symbol id="i-car" viewBox="0 0 100 100"><path d="M18 66 H8 Q4 66 4 60 V54 Q4 46 14 44 L30 42 L42 30 H66 L80 42 H86 Q96 44 96 54 V60 Q96 66 90 66 H84 M66 66 H36"/><path d="M30 42 H80 M54 30 V42"/><circle cx="27" cy="66" r="9"/><circle cx="75" cy="66" r="9"/></symbol>
+    <symbol id="i-iron" viewBox="0 0 120 72"><path d="M3 3 L28 12"/><path d="M28 12 H66 Q76 12 84 19 Q100 32 115 56 H12 L6 48 L16 22 Q19 12 28 12 Z"/><path d="M23 21 H60 Q67 21 64 27 L58 37 H18 Z"/><path d="M35 37 Q37 32 43 32 Q49 32 51 37"/><path d="M71 12 Q78 8 84 14 L83 19"/><path d="M12 56 L10 64 H117 L115 56"/></symbol>
+  </defs>
+</svg>
+
+<div id="viewport">
+<main id="deck">
+
+  <!-- 1 · Judul -->
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Dasar Kelistrikan:</h1>
+    <div class="sub">Arus, Voltase, Daya, dan Energi</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- 2 · Foto: stop kontak penuh colokan -->
+  <section class="slide" id="kabel">
+    <div class="photo"><img src="img/kabel-stopkontak.jpg" alt="Stop kontak dengan banyak colokan charger" style="object-position:50% 28%"></div>
+  </section>
+
+  <!-- 3 · Stop kontak: tampak depan / belakang -->
+  <section class="slide" id="stopkontak">
+    <div class="cord" data-cord="" style="top:300px"></div>
+  </section>
+
+  <!-- 4 · Setrika 600 W dicolokkan: apakah aman? -->
+  <section class="slide" id="setrika-aman">
+    <div class="cord" data-cord="plug" style="top:113px"></div>
+    <div class="iron-lbl" style="top:752px"><div class="n">Setrika</div><div class="w">600 W</div></div>
+    <div class="a bigm" style="left:1196px; top:730px; font-size:74px; line-height:84px;">Apakah aman<br>digunakan?</div>
+  </section>
+
+  <!-- 5 · Empat besaran dasar kelistrikan -->
+  <section class="slide" id="empat-besaran">
+    <div class="ttl">Empat besaran dasar kelistrikan</div>
+    <div class="q4" style="left:107px"><svg class="ic"><use href="#i-bolt"/></svg><div class="qn">Arus</div><div class="qs">I · Ampere (A)</div></div>
+    <div class="q4" style="left:547px"><svg class="ic"><use href="#i-volt"/></svg><div class="qn">Tegangan</div><div class="qs">V · Volt (V)</div></div>
+    <div class="q4" style="left:987px"><svg class="ic"><use href="#i-gauge"/></svg><div class="qn">Daya</div><div class="qs">P · Watt (W)</div></div>
+    <div class="q4" style="left:1427px"><svg class="ic"><use href="#i-batt"/></svg><div class="qn">Energi</div><div class="qs">E · Joule (J)</div></div>
+  </section>
+
+  <!-- 6 · Arus listrik (I) -->
+  <section class="slide" id="arus">
+    <div class="ttl" style="top:112px">Arus listrik (I)</div>
+    <div class="a" style="left:124px; top:280px; width:780px;">
+      <p class="txt">Arus listrik (I) adalah aliran muatan listrik (elektron) yang bergerak melalui suatu penghantar.</p>
+      <p class="txt">Satuannya dinyatakan dalam <b>Ampere</b>, yang menunjukkan jumlah muatan yang mengalir <b>tiap detik</b>.</p>
+    </div>
+    <div class="cat" style="left:107px; top:758px; width:800px; height:213px;"><span class="nt">Catatan</span>Simbol I pada arus listrik berasal dari bahasa Prancis <i>"intensité de courant"</i> yang berarti intensitas arus, dicetuskan oleh André-Marie Ampère.</div>
+    <div class="a gl ctr" style="left:1013px; width:800px; top:282px; font-size:30px;">air mengalir di sungai</div>
+    <svg class="a" style="left:1013px; top:347px; overflow:hidden" width="800" height="192" viewBox="0 0 800 192">
+      <rect x="0" y="0" width="800" height="192" fill="#CFE5F6"/>
+      <rect x="0" y="0" width="800" height="20" fill="#B7D7A8"/><rect x="0" y="171" width="800" height="21" fill="#B7D7A8"/>
+      <g class="flow-anim">
+        <g fill="#2E7BBF" stroke="#2E7BBF" stroke-width="4">
+          <path d="M67 53 H175"/><path d="M167 41 L200 53 L167 65 Z" stroke="none"/>
+          <path d="M294 53 H402"/><path d="M394 41 L427 53 L394 65 Z" stroke="none"/>
+          <path d="M520 53 H628"/><path d="M620 41 L653 53 L620 65 Z" stroke="none"/>
+          <path d="M173 95 H281"/><path d="M273 83 L306 95 L273 107 Z" stroke="none"/>
+          <path d="M400 95 H508"/><path d="M500 83 L533 95 L500 107 Z" stroke="none"/>
+          <path d="M627 95 H735"/><path d="M727 83 L760 95 L727 107 Z" stroke="none"/>
+          <path d="M67 138 H175"/><path d="M167 126 L200 138 L167 150 Z" stroke="none"/>
+          <path d="M294 138 H402"/><path d="M394 126 L427 138 L394 150 Z" stroke="none"/>
+          <path d="M520 138 H628"/><path d="M620 126 L653 138 L620 150 Z" stroke="none"/>
+        </g>
+      </g>
+    </svg>
+    <div class="a gl ctr" style="left:1013px; width:800px; top:607px; font-size:30px;">elektron mengalir di kabel</div>
+    <svg class="a" style="left:1010px; top:655px;" width="806" height="202" viewBox="0 0 806 202">
+      <path d="M57 22 H720" stroke="#A31F34" stroke-width="6"/><path d="M706 6 L750 22 L706 38 Z" fill="#A31F34"/>
+      <rect x="3" y="50" width="800" height="148" rx="30" fill="#F4F4F4" stroke="#444" stroke-width="4"/>
+      <g fill="#A31F34">
+        <circle cx="97" cy="124" r="35"/><circle cx="198" cy="124" r="35"/><circle cx="300" cy="124" r="35"/><circle cx="401" cy="124" r="35"/><circle cx="503" cy="124" r="35"/><circle cx="604" cy="124" r="35"/><circle cx="705" cy="124" r="35"/>
+      </g>
+      <g stroke="#fff" stroke-width="5"><path d="M89 124 H105 M190 124 H206 M292 124 H308 M393 124 H409 M495 124 H511 M596 124 H612 M697 124 H713"/></g>
+    </svg>
+    <div class="a bigm ctr" style="left:1013px; width:800px; top:893px;">Arus (I)</div>
+  </section>
+
+  <!-- 7 · Voltase / tegangan listrik (V) -->
+  <section class="slide" id="voltase">
+    <div class="ttl">Voltase / tegangan listrik (V)</div>
+    <div class="a" style="left:124px; top:308px; width:800px;">
+      <p class="txt">Voltase (atau tegangan listrik) adalah dorongan atau "tekanan" yang membuat arus listrik (elektron) bisa bergerak dan mengalir melewati kabel.</p>
+      <p class="txt">Tanpa adanya voltase, <b>arus listrik tidak akan bisa mengalir</b>, sama seperti air yang diam di genangan karena tidak ada yang mendorongnya.</p>
+    </div>
+    <div class="a gl ctr" style="left:1013px; width:800px; top:260px; font-size:32px;">tanpa pompa: air diam</div>
+    <svg class="a" style="left:1030px; top:310px;" width="790" height="430" viewBox="0 0 790 430">
+      <circle cx="73" cy="74" r="69" fill="none" stroke="#BDBDBD" stroke-width="4" stroke-dasharray="16 12"/>
+      <rect x="143" y="31" width="640" height="86" fill="#CFE5F6" stroke="#2E7BBF" stroke-width="4"/>
+      <rect x="143" y="297" width="640" height="86" fill="#CFE5F6" stroke="#2E7BBF" stroke-width="4"/>
+      <g class="flow-anim">
+        <g stroke="#2E7BBF" stroke-width="4" fill="#2E7BBF">
+          <path d="M183 340 H290"/><path d="M282 328 L316 340 L282 352 Z" stroke="none"/>
+          <path d="M383 340 H490"/><path d="M482 328 L516 340 L482 352 Z" stroke="none"/>
+          <path d="M583 340 H690"/><path d="M682 328 L716 340 L682 352 Z" stroke="none"/>
+        </g>
+      </g>
+      <circle cx="73" cy="340" r="70" fill="#444"/>
+      <rect x="15" y="398" width="118" height="22" fill="#444"/>
+      <path d="M92 324 A26 26 0 1 0 99 352" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M80 314 L100 322 L92 342 Z" fill="#fff"/>
+    </svg>
+    <div class="a gl ctr" style="left:1013px; width:800px; top:522px; font-size:32px;">dengan pompa: air terdorong dan mengalir</div>
+    <div class="a gl ctr" style="left:1003px; width:200px; top:746px; font-size:32px;">pompa</div>
+    <div class="a bigm ctr" style="left:1013px; width:800px; top:822px;">Tegangan (V)</div>
+    <div class="a gl ctr" style="left:1013px; width:800px; top:938px; font-size:32px;">pompa = sumber tegangan, misalnya baterai</div>
+  </section>
+
+  <!-- 8 · Daya listrik (P) -->
+  <section class="slide" id="daya">
+    <div class="ttl" style="top:122px">Daya listrik (P)</div>
+    <div class="a" style="left:124px; top:308px; width:700px;"><p class="txt">Daya listrik adalah besaran yang menunjukkan seberapa banyak energi listrik yang digunakan setiap detiknya.</p></div>
+    <div class="cat" style="left:107px; top:719px; width:689px; height:199px;"><span class="nt">Catatan</span>Satuan daya adalah Watt (W). 1 watt berarti 1 joule energi dipakai setiap detik.</div>
+    <div class="a gl" style="left:1041px; top:231px;">Energi yang dipakai tiap detik</div>
+    <div class="dev" style="top:337px"><svg class="ic"><use href="#i-bulb"/></svg></div>
+    <div class="dev-n" style="top:322px">Lampu LED · 10 W</div>
+    <div class="dev-bar" style="top:390px; width:16px;"></div><div class="dev-v" style="left:1190px; top:390px;">10 J/detik</div>
+    <div class="dev" style="top:500px"><svg class="ic"><use href="#i-fan"/></svg></div>
+    <div class="dev-n" style="top:482px">Kipas angin · 40 W</div>
+    <div class="dev-bar" style="top:550px; width:34px;"></div><div class="dev-v" style="left:1209px; top:550px;">40 J/detik</div>
+    <div class="dev" style="top:668px; color:var(--maroon)"><svg class="ic" viewBox="0 0 120 72" style="height:56px; margin-top:16px;"><use href="#i-iron" width="120" height="72"/></svg></div>
+    <div class="dev-n" style="top:642px">Setrika · 500 W</div>
+    <div class="dev-bar" style="top:710px; width:427px; background:var(--maroon)"></div><div class="dev-v" style="left:1600px; top:710px; color:var(--maroon); font-weight:750;">500 J/detik</div>
+    <div class="a bigm ctr" style="left:1124px; width:600px; top:836px;">Daya (P)</div>
+  </section>
+
+  <!-- 9 · Menghitung daya listrik (contoh kipas angin) -->
+  <section class="slide" id="hitung-daya">
+    <div class="ttl">Menghitung daya listrik</div>
+    <div class="a" style="left:107px; top:293px; width:693px; height:240px; background:#F7ECEE; border-radius:40px; display:flex; align-items:center; justify-content:center; font:750 112px var(--font); color:var(--maroon); letter-spacing:0.02em;">P = I × V</div>
+    <div class="legend-l" style="top:588px"><b>P</b> = daya (Watt, W)</div>
+    <div class="legend-l" style="top:662px"><b>I</b> = arus (Ampere, A)</div>
+    <div class="legend-l" style="top:737px"><b>V</b> = tegangan (Volt, V)</div>
+    <div class="a" style="left:899px; top:296px; font:750 38px var(--font); color:var(--maroon);">Contoh soal</div>
+    <div class="a" style="left:899px; top:368px; width:740px; font-size:40px; line-height:48px; color:#434343;">Sebuah kipas angin menarik arus 0,18 Ampere dengan voltase 220 Volt. Berapa daya dari kipas angin ini?</div>
+    <svg class="ic a" style="left:1688px; top:336px; width:112px; height:100px; color:#555; stroke-width:2.6;"><use href="#i-fan"/></svg>
+    <div class="sol" style="top:578px" data-step="1"><b>Diketahui:</b> I = 0,18 A,&nbsp; V = 220 V</div>
+    <div class="sol" style="top:642px" data-step="1"><b>Ditanya:</b> P = ?</div>
+    <div class="sol" style="top:706px" data-step="2"><b>Jawab:</b> P = I × V</div>
+    <div class="sol" style="top:770px; left:1037px;" data-step="2">= 0,18 A × 220 V = 39,6 W</div>
+    <div class="a" data-step="3" style="left:880px; top:848px; width:533px; height:122px; background:var(--maroon); border-radius:24px; display:flex; align-items:center; justify-content:center; font:750 62px var(--font); color:#fff;">P ≈ 40 Watt</div>
+  </section>
+
+  <!-- 10 · Kembali ke setrika: apakah aman? -->
+  <section class="slide" id="setrika-aman-2">
+    <div class="cord" data-cord="plug" style="top:113px"></div>
+    <div class="iron-lbl" style="top:752px"><div class="n">Setrika</div><div class="w">600 W</div></div>
+    <div class="a bigm" style="left:1196px; top:730px; font-size:74px; line-height:84px;">Apakah aman<br>digunakan?</div>
+  </section>
+
+  <!-- 11 · Menghitung arus setrika: 2,73 A > 2 A -->
+  <section class="slide" id="arus-setrika">
+    <div class="ttl">Menghitung arus setrika</div>
+    <svg class="ic a" viewBox="0 0 120 72" style="left:1108px; top:84px; width:174px; height:104px; color:var(--maroon); stroke-width:2.3;"><use href="#i-iron" width="120" height="72"/></svg>
+    <div class="gbox" style="left:107px; top:288px; width:693px; height:148px;">P = I × V</div>
+    <svg class="a" style="left:441px; top:448px;" width="26" height="64"><path d="M13 0 V40" stroke="#BDBDBD" stroke-width="4"/><path d="M0 34 L13 64 L26 34 Z" fill="#BDBDBD"/></svg>
+    <div class="a gl" style="left:498px; top:462px; font-size:30px;">diubah</div>
+    <div class="gbox m" style="left:107px; top:523px; width:693px; height:148px;">I = P ÷ V</div>
+    <div class="a" style="left:124px; top:726px; font:450 40px var(--font); color:#434343;">P = 600 W,&nbsp; V = 220 V</div>
+    <div class="a" style="left:124px; top:790px; font:450 40px var(--font); color:#434343;">I = 600 W ÷ 220 V</div>
+    <div class="a" style="left:124px; top:854px; font:750 62px var(--font); color:var(--maroon);">I ≈ 2,73 A</div>
+    <div class="hb-l" style="top:309px">Arus yang dibutuhkan setrika</div>
+    <div class="hb" style="top:373px; width:630px; background:var(--maroon);"></div>
+    <div class="hb-v" style="left:1593px; top:380px; color:var(--maroon);">2,73 A</div>
+    <div class="hb-l" style="top:496px">Batas arus stop kontak</div>
+    <div class="hb" style="top:560px; width:462px; background:#BFBFBF;"></div>
+    <div class="hb-v" style="left:1425px; top:567px; color:#5F5F5F;">2 A</div>
+    <div class="dash" style="left:1394px; top:350px; height:300px;"></div>
+    <div class="a gl ctr" style="left:1296px; width:200px; top:672px; font-size:30px;">batas 2 A</div>
+    <div class="warnbox" data-step="1" style="left:933px; top:790px; width:880px; height:168px;">
+      <svg class="ic" style="width:74px; height:74px; margin:0 40px 0 34px; stroke-width:2.2;"><use href="#i-alert"/></svg>
+      <div><div class="wt">2,73 A &gt; 2 A</div><div class="ws">Arus melebihi batas. Jangan dipakai!</div></div>
+    </div>
+  </section>
+
+  <!-- 12 · Daya maks stop kontak 440 W < 600 W -->
+  <section class="slide" id="daya-stopkontak">
+    <div class="cord" data-cord="plug red" style="top:52px"></div>
+    <div class="iron-lbl" style="top:692px"><div class="n">Setrika</div><div class="w">600 W</div></div>
+    <div class="a" style="left:1121px; top:505px; width:332px; height:131px; background:#F4F4F4; border-radius:24px; text-align:center;"><div class="gl" style="margin-top:20px; font-size:30px;">Voltase</div><div style="font:750 50px var(--font); color:#404040;">220 V</div></div>
+    <div class="a" style="left:1481px; top:505px; width:332px; height:131px; background:#F4F4F4; border-radius:24px; text-align:center;"><div class="gl" style="margin-top:20px; font-size:30px;">Arus maks</div><div style="font:750 50px var(--font); color:#404040;">2 A</div></div>
+    <div class="a gl" style="left:1122px; top:670px; font-size:32px;" data-step="1">Daya maks stop kontak</div>
+    <div class="a" style="left:1122px; top:706px; font:750 44px var(--font); color:#404040;" data-step="1">P = 2 A × 220 V = 440 W</div>
+    <div class="warnbox" data-step="2" style="left:1120px; top:797px; width:693px; height:153px;">
+      <svg class="ic" style="width:70px; height:70px; margin:0 32px 0 34px; stroke-width:2.2;"><use href="#i-alert"/></svg>
+      <div><div class="wt">440 W &lt; 600 W</div><div class="ws">Jangan dipakai!</div></div>
+    </div>
+  </section>
+
+  <!-- 13 · Soal: charger biasa vs fast-charging -->
+  <section class="slide cream" id="soal-charger">
+    <div class="soal-tag">Soal</div>
+    <div class="soal-p" style="top:180px; width:800px; color:#1f1f1f;">Dina punya dua charger HP. <b>Charger biasa</b> menghasilkan tegangan <b>5 V</b> dengan arus <b>2 A</b>. <b>Charger fast-charging</b> menghasilkan tegangan <b>20 V</b> dengan arus <b>3 A</b>.</div>
+    <div class="chg" style="left:987px;"><div class="ct">Charger biasa</div><svg class="ic"><use href="#i-usb"/></svg>
+      <div class="cv" style="top:228px">5 V</div><div class="cl" style="top:352px">tegangan</div>
+      <div class="cv" style="top:430px">2 A</div><div class="cl" style="top:555px">arus</div></div>
+    <div class="chg fast" style="left:1412px;"><div class="ct">Fast-charging</div><svg class="ic"><use href="#i-bolt"/></svg>
+      <div class="cv" style="top:226px">20 V</div><div class="cl" style="top:350px">tegangan</div>
+      <div class="cv" style="top:428px">3 A</div><div class="cl" style="top:553px">arus</div></div>
+    <div class="askbar"><svg class="ic" style="width:86px; height:86px; margin:0 52px 0 152px; color:#fff; stroke-width:2;"><use href="#i-phone"/></svg>Berapa daya (P) masing-masing charger?</div>
+  </section>
+
+  <!-- 14 · Fast-charging berdaya 6× lebih besar (interaktif: V & I charger fast) -->
+  <section class="slide" id="fast-charging">
+    <div class="ttl">Fast-charging berdaya <span id="fc-ratio">6</span>× lebih besar</div>
+    <div class="fc-card" style="top:267px"><div class="ft">Charger biasa</div><div class="ff">P = 2 A × 5 V</div><div class="fp">10 W</div></div>
+    <div class="fc-card" style="top:603px"><div class="ft">Charger fast-charging</div><div class="ff" id="fc-f">P = 3 A × 20 V</div><div class="fp m" id="fc-p">60 W</div></div>
+    <div class="a gl" style="left:1112px; top:250px;">Daya charger</div>
+    <div class="a" style="left:1093px; top:905px; width:694px; height:3px; background:#BDBDBD;"></div>
+    <div class="a col" style="left:1147px; top:822px; width:240px; height:84px; background:#BFBFBF;"></div>
+    <div class="bar-v" style="left:1147px; top:740px; color:#404040;">10 W</div>
+    <div class="a col" id="fc-bar" style="left:1520px; top:400px; width:240px; height:506px; background:var(--maroon);"></div>
+    <div class="bar-v col" id="fc-bv" style="left:1520px; top:318px; color:var(--maroon);">60 W</div>
+    <div class="a gl ctr" style="left:1117px; width:300px; top:932px;">Charger biasa</div>
+    <div class="a gl ctr" style="left:1490px; width:300px; top:932px;">Fast-charging</div>
+    <div class="ctlrow" id="fc-ctl" style="left:107px; top:938px;"></div>
+  </section>
+
+  <!-- 15 · Soal: rumah Pak Budi 900 VA -->
+  <section class="slide cream" id="soal-900va">
+    <div class="soal-tag">Soal</div>
+    <div class="soal-p" style="top:180px; width:820px;">Rumah Pak Budi memakai listrik PLN dengan daya terpasang <b class="mr">900 VA</b>. Tegangan listrik di rumahnya <b class="mr">220 V</b>. Anggap 900 VA sama dengan <b class="mr">900 W</b>.</div>
+    <div class="va-card">
+      <svg class="ic" style="position:absolute; left:325px; top:20px; width:96px; height:86px; color:var(--maroon); stroke-width:2.4;"><use href="#i-house"/></svg>
+      <div style="position:absolute; left:0; right:0; top:130px; font:750 98px var(--font); color:var(--maroon);">900 VA</div>
+      <div class="gl" style="position:absolute; left:0; right:0; top:254px;">daya terpasang</div>
+      <div style="position:absolute; left:131px; width:480px; top:338px; height:3px; background:#E7E2D8;"></div>
+      <div style="position:absolute; left:0; right:0; top:392px; font:750 80px var(--font); color:#404040;">220 V</div>
+      <div class="gl" style="position:absolute; left:0; right:0; top:508px;">tegangan PLN</div>
+    </div>
+    <div class="askbar" style="justify-content:center;">Berapa arus (I) maksimal yang bisa mengalir di rumah Pak Budi?</div>
+  </section>
+
+  <!-- 16 · Rumah 900 VA maksimal 4,09 A (bar muncul bertahap) -->
+  <section class="slide" id="rumah-900va">
+    <div class="ttl">Rumah 900 VA maksimal 4,09 A</div>
+    <div class="gbox" style="left:107px; top:267px; width:773px; height:148px;">I = P ÷ V</div>
+    <div class="tri" style="top:415px"></div>
+    <div class="gbox" style="left:107px; top:449px; width:773px; height:148px;">I = 900 W ÷ 220 V</div>
+    <div class="tri" style="top:597px"></div>
+    <div class="gbox m" style="left:107px; top:630px; width:773px; height:148px;">I ≈ 4,09 A</div>
+    <div class="cat" style="left:107px; top:831px; width:773px; height:156px; padding-top:20px;"><span class="nt">Catatan</span>Batas daya: 900 W, jadi alat yang menyala bersamaan tidak boleh melebihi itu.</div>
+    <div class="a" style="left:979px; top:273px; font:700 36px var(--font); color:#404040;">Total daya alat yang menyala bersamaan</div>
+    <div class="lb-l" style="top:348px">Setrika</div>
+    <div class="lb g" style="top:400px; width:179px;">600 W</div>
+    <div data-step="1"><div class="lb-l" style="top:514px">Setrika + rice cooker</div>
+      <div class="lb" style="top:565px; width:283px;"></div><div class="lb-v" style="left:1271px; top:578px;">950 W</div></div>
+    <div data-step="2"><div class="lb-l" style="top:679px">Setrika + rice cooker + hair dryer</div>
+      <div class="lb" style="top:731px; width:640px;"></div><div class="lb-v" style="left:1629px; top:744px;">2.150 W</div></div>
+    <div class="dash" style="left:1226px; top:338px; height:490px;"></div>
+    <div class="a ctr" style="left:1078px; width:300px; top:843px; font:700 32px var(--font); color:#404040;">Batas 900 W</div>
+    <div class="a" data-step="2" style="left:979px; top:928px; width:800px; font-size:34px; line-height:43px; color:#434343;">Ketiganya <b class="mr">tidak bisa menyala bersamaan</b>: total <b class="mr">2.150 W</b> jauh di atas batas 900 W.</div>
+  </section>
+
+  <!-- 17 · kWh meter dan struk tagihan -->
+  <section class="slide cream" id="kwh-meter">
+    <div class="a" style="left:117px; top:128px; width:800px; height:800px; border-radius:50%; background:#EADFD0;"></div>
+    <img class="a" src="img/kwh-meter.webp" alt="kWh meter prabayar PLN" style="left:197px; top:133px; width:640px; height:800px;">
+    <svg class="a" style="left:868px; top:518px;" width="142" height="30"><path d="M2 15 H100" stroke="#A31F34" stroke-width="5" stroke-dasharray="6 17"/><path d="M106 3 L140 15 L106 27 Z" fill="#A31F34"/></svg>
+    <div class="struk" aria-label="Ilustrasi struk tagihan listrik">
+      <div class="paper"></div>
+      <div class="rt" style="left:180px; top:40px; font-size:34px; font-weight:700;">PT PLN (PERSERO)</div>
+      <div class="rt" style="left:186px; top:92px; font-size:24px; letter-spacing:.06em; color:#555;">STRUK TAGIHAN LISTRIK</div>
+      <div class="dots" style="top:142px"></div>
+      <div class="rt" style="left:48px; top:180px; font-size:24px;">TARIF/DAYA</div>
+      <div class="rt" style="right:48px; top:170px; font-size:24px; font-weight:700;">R1/1.300 VA</div>
+      <div class="rt" style="left:48px; top:235px; font-size:24px;">STAND METER</div>
+      <div class="rt" style="right:48px; top:224px; font-size:24px; font-weight:700;">01250-01315</div>
+      <div class="rt" style="left:48px; top:333px; font-size:26px; font-weight:700;">PEMAKAIAN</div>
+      <div class="rt" style="right:44px; top:290px; font-size:70px; font-weight:700; color:var(--maroon);">65 kWh</div>
+      <div class="dots" style="top:400px"></div>
+      <div class="rt" style="left:48px; top:465px; font-size:26px; font-weight:700;">TOTAL BAYAR</div>
+      <div class="rt" style="right:44px; top:440px; font-size:40px; font-weight:700;">Rp 100.000</div>
+      <div class="rt" style="left:0; right:0; text-align:center; top:520px; font-size:22px; letter-spacing:.06em; color:#9A9A9A;">TERIMA KASIH</div>
+    </div>
+  </section>
+
+  <!-- 18 · Mobil listrik IONIQ 5: baterai 72,6 kWh -->
+  <section class="slide mist" id="mobil">
+    <div class="a" style="left:144px; top:779px; width:800px; height:69px; border-radius:50%; background:#D6DAE1;"></div>
+    <img class="a" src="img/mobil-ioniq5.webp" alt="Mobil listrik Hyundai IONIQ 5" style="left:75px; top:293px; width:933px; height:525px;">
+    <div class="ev" style="top:256px">
+      <div class="rt" style="left:66px; top:40px; font:750 46px var(--font);">IONIQ 5</div>
+      <div class="rt" style="right:64px; top:42px; font:750 42px var(--font); color:#4CC58C;">100%</div>
+      <div class="rt" style="left:66px; top:102px; font:450 30px var(--font); color:#B4B7BD;">Hyundai · mobil listrik</div>
+      <div class="rt" style="left:66px; top:182px; font:450 30px var(--font); color:#B4B7BD;">Kapasitas baterai</div>
+      <div class="rt" style="left:54px; top:236px; font:750 110px var(--font); ">72,6 kWh</div>
+      <div class="cells"><i style="left:12px"></i><i style="left:76px"></i><i style="left:140px"></i><i style="left:204px"></i><i style="left:268px"></i><i style="left:332px"></i><i style="left:396px"></i><i style="left:460px"></i><i style="left:524px"></i><i style="left:588px"></i></div>
+      <div class="nub"></div>
+      <div class="rt" style="left:66px; top:512px; font:450 30px var(--font); color:#B4B7BD;">baterai terisi penuh</div>
+    </div>
+  </section>
+
+  <!-- 19 · Energi listrik (E) = P × t, dalam joule (interaktif: P & t) -->
+  <section class="slide" id="energi-joule">
+    <div class="ttl">Energi listrik (E)</div>
+    <div class="a" style="left:898px; top:118px; font:750 66px var(--font); color:var(--maroon); white-space:nowrap;">E = P × t <span style="font:450 40px var(--font); color:#5F5F5F; margin-left:20px;">(energi = daya × waktu)</span></div>
+    <div class="ept" style="left:173px; top:292px;"><svg class="ic" viewBox="0 0 120 72"><use href="#i-iron" width="120" height="72"/></svg><div class="el">daya (P)</div><div class="ev2" id="ej-p">600 W</div></div>
+    <div class="op" style="left:649px; top:450px;">×</div>
+    <div class="ept" style="left:733px; top:292px;"><svg class="ic"><use href="#i-clock"/></svg><div class="el">waktu (t)</div><div class="ev2" id="ej-t">3 detik</div></div>
+    <div class="op" style="left:1209px; top:450px;">=</div>
+    <div class="ept m" style="left:1293px; top:292px;"><svg class="ic"><use href="#i-batt"/></svg><div class="el">energi (E)</div><div class="ev2" id="ej-e">1.800 J</div></div>
+    <div class="pnote" style="top:772px;">Daya&nbsp;<span id="ej-n1">600</span>&nbsp;W&nbsp; = &nbsp;<span class="mr"><span id="ej-n2">600</span> J</span>&nbsp;energi setiap detik</div>
+    <div class="ctlrow" id="ej-ctl" style="left:173px; top:962px; width:1573px; justify-content:center;"></div>
+  </section>
+
+  <!-- 20 · Energi dalam watt-jam (Wh) -->
+  <section class="slide" id="energi-wh">
+    <div class="ttl">Energi dalam watt-jam (Wh)</div>
+    <div class="ept" style="left:173px; top:293px;"><svg class="ic" viewBox="0 0 120 72"><use href="#i-iron" width="120" height="72"/></svg><div class="el">daya</div><div class="ev2">600 W</div></div>
+    <div class="op" style="left:649px; top:451px;">×</div>
+    <div class="ept" style="left:733px; top:293px;"><svg class="ic"><use href="#i-clock"/></svg><div class="el">waktu</div><div class="ev2">2 jam</div></div>
+    <div class="op" style="left:1209px; top:451px;">=</div>
+    <div class="ept m" style="left:1293px; top:293px;"><svg class="ic"><use href="#i-batt"/></svg><div class="el">energi</div><div class="ev2">1.200 Wh</div></div>
+    <div class="pnote" style="top:773px;" data-step="1">1.000 Wh = 1 kWh &nbsp;&nbsp; <span style="font-weight:500; margin:0 36px;">→</span> &nbsp;&nbsp; 1.200 Wh = <span class="mr">&nbsp;1,2 kWh</span></div>
+  </section>
+
+  <!-- 21 · Soal: mobil 10 kW, berapa lama berjalan? -->
+  <section class="slide mist" id="mobil-soal">
+    <div class="a" style="left:124px; top:96px; font:750 66px/78px var(--font); color:#404040; ">Jika rata-rata daya yang dipakai mobil adalah <span class="mr">10 kW</span>,<br>berapa lama mobil bisa berjalan?</div>
+    <div class="a" style="left:144px; top:827px; width:800px; height:69px; border-radius:50%; background:#D6DAE1;"></div>
+    <img class="a" src="img/mobil-ioniq5.webp" alt="Mobil listrik Hyundai IONIQ 5" style="left:75px; top:341px; width:933px; height:525px;">
+    <div class="ev" style="top:304px">
+      <div class="rt" style="left:66px; top:40px; font:750 46px var(--font);">IONIQ 5</div>
+      <div class="rt" style="right:64px; top:42px; font:750 42px var(--font); color:#4CC58C;">100%</div>
+      <div class="rt" style="left:66px; top:102px; font:450 30px var(--font); color:#B4B7BD;">Hyundai · mobil listrik</div>
+      <div class="rt" style="left:66px; top:182px; font:450 30px var(--font); color:#B4B7BD;">Kapasitas baterai</div>
+      <div class="rt" style="left:54px; top:236px; font:750 110px var(--font); ">72,6 kWh</div>
+      <div class="cells"><i style="left:12px"></i><i style="left:76px"></i><i style="left:140px"></i><i style="left:204px"></i><i style="left:268px"></i><i style="left:332px"></i><i style="left:396px"></i><i style="left:460px"></i><i style="left:524px"></i><i style="left:588px"></i></div>
+      <div class="nub"></div>
+      <div class="rt" style="left:66px; top:512px; font:450 30px var(--font); color:#B4B7BD;">baterai terisi penuh</div>
+    </div>
+  </section>
+
+  <!-- 22 · Mobil bisa berjalan sekitar 7 jam: t = E ÷ P -->
+  <section class="slide" id="mobil-7jam">
+    <div class="ttl" style="left:0; right:0; text-align:center;">Mobil bisa berjalan sekitar 7 jam</div>
+    <div class="a ctr" style="left:0; right:0; top:326px; font:750 66px var(--font); color:var(--maroon); word-spacing:4px;">E = P × t &nbsp;&nbsp;<span style="font-weight:500">→</span>&nbsp;&nbsp; t = E ÷ P</div>
+    <div class="ept" style="left:173px; top:429px;"><svg class="ic"><use href="#i-batt"/></svg><div class="el">energi baterai (E)</div><div class="ev2">72,6 kWh</div></div>
+    <div class="op" style="left:649px; top:587px;">÷</div>
+    <div class="ept" style="left:733px; top:429px;"><svg class="ic"><use href="#i-car"/></svg><div class="el">daya mobil (P)</div><div class="ev2">10 kW</div></div>
+    <div class="op" style="left:1209px; top:587px;">=</div>
+    <div class="ept m" style="left:1293px; top:429px;" data-step="1"><svg class="ic"><use href="#i-clock"/></svg><div class="el">waktu (t)</div><div class="ev2">7,26 jam</div></div>
+  </section>
+
+  <!-- 23 · Soal: biaya menyetrika sebulan -->
+  <section class="slide cream" id="soal-setrika">
+    <div class="soal-tag" style="top:110px">Soal</div>
+    <div class="soal-p" style="top:196px; width:1090px; font-size:52px; line-height:80px;">Setiap pagi, Ibu menyetrika seragam sekolah selama <b class="mr">1 jam</b>. Setrika yang dipakai dayanya <b class="mr">600 W</b>. Harga listrik di rumah Ibu <b class="mr">Rp 1.444,70 per kWh</b>.</div>
+    <div class="qline"></div>
+    <div class="a" style="left:168px; top:686px; font:750 54px/80px var(--font); color:#404040;">Berapa biaya listrik yang harus<br>dibayar Ibu untuk menyetrika<br>selama sebulan (30 hari)?</div>
+    <div class="a" style="left:1333px; top:280px; width:480px; height:480px; border-radius:50%; background:#fff;"></div>
+    <svg class="ic a" viewBox="0 0 120 72" style="left:1462px; top:452px; width:222px; height:133px; color:var(--maroon); stroke-width:2.2;"><use href="#i-iron" width="120" height="72"/></svg>
+  </section>
+
+  <!-- 24 · Biaya setrika sebulan sekitar Rp 26.000 -->
+  <section class="slide" id="biaya-setrika">
+    <div class="ttl">Biaya setrika sebulan sekitar Rp 26.000</div>
+    <div class="bconn" style="top:365px; height:213px;" data-step="1"></div>
+    <div class="bconn" style="top:578px; height:213px;" data-step="2"></div>
+    <div class="brow" style="top:277px"><div class="num">1</div><div class="bl">Energi per hari</div><div class="bf">600 W × 1 jam = 600 Wh</div><div class="bv">0,6 kWh</div></div>
+    <div class="brow" style="top:491px" data-step="1"><div class="num">2</div><div class="bl">Energi sebulan</div><div class="bf">0,6 kWh × 30 hari</div><div class="bv">18 kWh</div></div>
+    <div class="brow" style="top:704px" data-step="2"><div class="num">3</div><div class="bl">Biaya sebulan</div><div class="bf">18 kWh × Rp 1.444,70</div><div class="bv m">Rp 26.005</div></div>
+    <div class="a gl" style="left:124px; top:937px; font-size:36px;" data-step="3">Dibulatkan menjadi sekitar <span class="mr">Rp 26.000</span> per bulan</div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/js/deck.js"></script>
+<script src="../assets/js/viz.js"></script>
+<script src="js/p1.js"></script>
+</body>
+</html>

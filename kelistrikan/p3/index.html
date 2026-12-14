@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Pertemuan 3: Rangkaian Seri dan Paralel dalam Listrik">
+<title>P3 · Rangkaian Seri dan Paralel dalam Listrik</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/kit.css">
+<link rel="stylesheet" href="css/p3.css">
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+  <!-- 1 · Judul -->
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Rangkaian Seri dan Paralel</h1>
+    <div class="sub">dalam Listrik</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- 2 · Rangkaian seri dan paralel, saklar terbuka (interaktif: saklar + lampu bisa diklik) -->
+  <section class="slide" id="dua-rangkaian">
+    <div class="p3-draw" data-draw="pair-open"></div>
+    <div class="p3-hint">klik saklar untuk menyalakan · klik lampu untuk melepasnya · <kbd>R</kbd> ulang</div>
+  </section>
+
+  <!-- 3 · Saklar tertutup: lampu seri redup, lampu paralel terang -->
+  <section class="slide" id="dua-menyala">
+    <div class="p3-draw" data-draw="pair-closed"></div>
+  </section>
+
+  <!-- 4 · Definisi rangkaian seri -->
+  <section class="slide" id="seri-definisi">
+    <div class="p3-body" style="left:108px; top:323px;">
+      <div class="ttl">Rangkaian Seri</div>
+      Rangkaian seri adalah<br>susunan komponen listrik<br>yang dihubungkan secara<br><i>berurutan</i> atau <i>berantai</i><br>dalam satu jalur tunggal.
+    </div>
+    <div class="p3-draw" data-draw="seri-def"></div>
+  </section>
+
+  <!-- 5 · Rangkaian seri sebagai pipa: 1 lampu 0,6 A vs 3 lampu 0,2 A (panah arus bergerak) -->
+  <section class="slide" id="seri-pipa">
+    <div class="at p3-head" style="left:124px; top:99px;">Rangkaian Seri</div>
+    <div class="p3-draw" data-draw="seri-pipa"></div>
+    <div class="at" style="left:107px; top:560px; width:1706px; height:3px; background:#E0E0E0;"></div>
+    <div class="at p3-h" style="left:1112px; top:260px; font-size:40px;">1 lampu</div>
+    <div class="at p3-ans" style="left:1110px; top:345px; font-size:80px;">I = 0,6 A</div>
+    <div class="at p3-note" style="left:1112px; top:424px; font-size:40px;">R = 10 Ω</div>
+    <div class="at p3-h" style="left:1112px; top:725px; font-size:40px;">3 lampu</div>
+    <div class="at p3-ans" style="left:1110px; top:810px; font-size:80px;">I = 0,2 A</div>
+    <div class="at p3-note" style="left:1112px; top:888px; font-size:40px;">R = 30 Ω</div>
+  </section>
+
+  <!-- 6 · Hambatan total dan arus total rangkaian seri -->
+  <section class="slide" id="seri-rumus">
+    <div class="at p3-lbl" style="left:105px; top:343px;">Hambatan Total</div>
+    <div class="at p3-big" style="left:105px; top:462px;">R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> + …</div>
+    <div class="at p3-lbl" style="left:105px; top:640px;">Arus Total</div>
+    <div class="at p3-big" style="left:105px; top:760px;">I<sub>total</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub></div>
+    <div class="p3-draw" data-draw="seri-rumus"></div>
+  </section>
+
+  <!-- 7 · Definisi rangkaian paralel -->
+  <section class="slide" id="paralel-definisi">
+    <div class="p3-body" style="left:108px; top:323px;">
+      <div class="ttl">Rangkaian Paralel</div>
+      Rangkaian paralel adalah<br>susunan komponen listrik yang<br>dihubungkan secara <i>bercabang</i>,<br>sehingga arus punya <i>lebih dari<br>satu jalur</i>.
+    </div>
+    <div class="p3-draw" data-draw="paralel-def"></div>
+  </section>
+
+  <!-- 8 · Rangkaian paralel sebagai pipa: 3 × 0,6 A = 1,8 A (panah arus bergerak) -->
+  <section class="slide" id="paralel-pipa">
+    <div class="atc p3-head" style="left:960px; top:97px; font-size:44px;">Rangkaian Paralel</div>
+    <div class="p3-draw" data-draw="paralel-pipa"></div>
+  </section>
+
+  <!-- 9 · Arus total dan hambatan total rangkaian paralel -->
+  <section class="slide" id="paralel-rumus">
+    <div class="at p3-h" style="left:108px; top:260px; font-size:50px;">Arus Total Paralel</div>
+    <div class="at p3-big" style="left:108px; top:357px; font-size:58px; color:var(--p3-blue);">I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub> + …</div>
+    <div class="at p3-h" style="left:108px; top:555px; font-size:50px;">Hambatan Total Paralel</div>
+    <div class="at m b" style="left:108px; top:735px; font-size:64px; gap:38px;">
+      <span class="frac" style="--w:220px"><span>1</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:86px"><span>1</span><span>R<sub>1</sub></span></span><span>+</span>
+      <span class="frac" style="--w:86px"><span>1</span><span>R<sub>2</sub></span></span><span>+</span>
+      <span class="frac" style="--w:86px"><span>1</span><span>R<sub>3</sub></span></span><span>+ …</span>
+    </div>
+    <div class="p3-draw" data-draw="paralel-rumus"></div>
+  </section>
+
+  <!-- 10 · Sama seperti slide 3 (interaktif: lepas satu lampu → seri padam, paralel tetap menyala) -->
+  <section class="slide" id="lepas-lampu">
+    <div class="p3-draw" data-draw="pair-lab"></div>
+    <div class="p3-hint">klik lampu untuk melepasnya · klik saklar untuk membuka · <kbd>R</kbd> ulang</div>
+  </section>
+
+  <!-- 11 · Penyelesaian: seri vs paralel, V = 6 V, R = 10 Ω -->
+  <section class="slide" id="solusi-seri-paralel">
+    <div class="at p3-head" style="left:124px; top:104px;">Penyelesaian</div>
+    <div class="at p3-given" style="left:124px; top:184px;">Diketahui: V = 6 V, tiap lampu R = 10 Ω</div>
+    <div class="p3-vrule" style="left:959px; top:267px; height:746px;"></div>
+
+    <div class="at p3-h" style="left:124px; top:293px;">Rangkaian Seri</div>
+    <div class="at" style="left:124px; top:410px;"><div class="m" data-step="1"><span>R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span></div></div>
+    <div class="at" style="left:124px; top:514px;"><div class="m" data-step="1"><span>= 10 + 10 + 10 = 30 Ω</span></div></div>
+    <div class="at" style="left:112px; top:683px;"><div class="m" data-step="2">
+      <span>I =</span><span class="frac" style="--w:134px"><span>V</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:64px"><span>6</span><span>30</span></span><span>= 0,2 A</span></div></div>
+    <div class="at" style="left:124px; top:819px;"><div class="p3-note" data-step="3" style="font-size:38px;">Arus sama di semua lampu</div></div>
+    <div class="at" style="left:124px; top:950px;"><div class="p3-ans" data-step="3">I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub> = 0,2 A</div></div>
+
+    <div class="at p3-h" style="left:1058px; top:293px;">Rangkaian Paralel</div>
+    <div class="at" style="left:1040px; top:405px;"><div class="m" data-step="4">
+      <span class="frac" style="--w:132px"><span>1</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:58px"><span>1</span><span>10</span></span><span>+</span>
+      <span class="frac" style="--w:58px"><span>1</span><span>10</span></span><span>+</span>
+      <span class="frac" style="--w:58px"><span>1</span><span>10</span></span><span>=</span>
+      <span class="frac" style="--w:58px"><span>3</span><span>10</span></span></div></div>
+    <div class="at" style="left:1062px; top:543px;"><div class="m" data-step="4">
+      <span>R<sub>total</sub> =</span><span class="frac" style="--w:58px"><span>10</span><span>3</span></span><span>≈ 3,3 Ω</span></div></div>
+    <div class="at" style="left:1043px; top:683px;"><div class="m" data-step="5">
+      <span>I =</span><span class="frac" style="--w:134px"><span>V</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:86px"><span>6</span><span>3,3</span></span><span>≈ 1,8 A</span></div></div>
+    <div class="at" style="left:1043px; top:821px;"><div class="m" data-step="6">
+      <span>I<sub>1</sub> =</span><span class="frac" style="--w:58px"><span>V</span><span>R<sub>1</sub></span></span><span>=</span>
+      <span class="frac" style="--w:58px"><span>6</span><span>10</span></span><span>= 0,6 A</span></div></div>
+    <div class="at" style="left:1058px; top:950px;"><div class="p3-ans" data-step="7">I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub> = 0,6 A</div></div>
+  </section>
+
+  <!-- 12 · Foto: baterai di dalam remote -->
+  <section class="slide" id="foto-baterai">
+    <div class="p3-photo"><img src="img/baterai-remote.jpg" alt="Dua baterai AA di dalam wadah baterai remote"></div>
+  </section>
+
+  <!-- 13 · Susunan seri pada baterai -->
+  <section class="slide" id="baterai-seri">
+    <div class="at p3-head" style="left:124px; top:104px; font-size:52px;">Susunan Seri Pada Baterai</div>
+    <div class="p3-draw" data-draw="baterai-seri"></div>
+    <div class="at p3-big" style="left:1194px; top:360px; font-size:62px; color:var(--p3-blue);">V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub> + …</div>
+  </section>
+
+  <!-- 14 · Baterai disusun paralel -->
+  <section class="slide" id="baterai-paralel">
+    <div class="at p3-head" style="left:128px; top:120px; font-size:44px;">Baterai Disusun Paralel</div>
+    <div class="p3-draw" data-draw="baterai-paralel"></div>
+    <div class="at p3-big" style="left:1140px; top:550px; font-size:62px; color:var(--p3-blue);">V<sub>total</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub> = …</div>
+  </section>
+
+  <!-- 15 · Mobil listrik: paket baterai seri-paralel -->
+  <section class="slide" id="mobil-listrik">
+    <div class="p3-draw" data-draw="mobil"></div>
+  </section>
+
+  <!-- 16 · Soal: 2 baterai 6 V paralel, 3 lampu seri -->
+  <section class="slide" id="soal-dua-baterai">
+    <div class="p3-draw" data-draw="dua-baterai"></div>
+  </section>
+
+  <!-- 17 · Penyelesaian: 2 baterai paralel, 3 lampu seri -->
+  <section class="slide" id="solusi-dua-baterai">
+    <div class="at p3-head" style="left:107px; top:96px;">Penyelesaian</div>
+    <div class="at p3-given" style="left:107px; top:171px;">Diketahui: 2 baterai 6 V disusun paralel, 3 lampu seri, tiap lampu 10 Ω</div>
+    <div class="p3-vrule" style="left:959px; top:253px; height:734px;"></div>
+
+    <div class="at p3-h s" style="left:107px; top:285px;">1. Tegangan</div>
+    <div class="at" style="left:107px; top:373px;"><div class="m" data-step="1"><span>V = 6 V</span></div></div>
+    <div class="at" style="left:107px; top:450px;"><div class="p3-note" data-step="1" style="font-size:34px;">Baterai paralel: tegangan tetap sama</div></div>
+
+    <div class="at p3-h s" style="left:107px; top:565px;">2. Hambatan total</div>
+    <div class="at" style="left:107px; top:655px;"><div class="m" data-step="2"><span>R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span></div></div>
+    <div class="at" style="left:107px; top:750px;"><div class="m" data-step="2"><span>= 10 + 10 + 10 = 30 Ω</span></div></div>
+
+    <div class="at p3-h s" style="left:1040px; top:285px;">3. Arus</div>
+    <div class="at" style="left:1040px; top:413px;"><div class="m" data-step="3">
+      <span>I =</span><span class="frac" style="--w:134px"><span>V</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>6</span><span>30</span></span><span>= 0,2 A</span></div></div>
+    <div class="at" style="left:1040px; top:536px;"><div class="p3-note" data-step="3" style="font-size:34px;">Arus sama di semua lampu</div></div>
+    <div class="at" style="left:1040px; top:645px;"><div class="p3-ans" data-step="4">I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub> = 0,2 A</div></div>
+    <div class="at" style="left:1040px; top:728px;"><div class="p3-note" data-step="4" style="font-size:34px;">Tiap baterai memberi 0,1 A</div></div>
+  </section>
+
+  <!-- 18 · Soal: R1 seri dengan (R2 ∥ R3), V = 6 V -->
+  <section class="slide" id="soal-campuran-1">
+    <div class="p3-draw" data-draw="campuran-1"></div>
+  </section>
+
+  <!-- 19 · Penyelesaian: R1 seri dengan (R2 ∥ R3) -->
+  <section class="slide" id="solusi-campuran-1">
+    <div class="at p3-head" style="left:107px; top:96px;">Penyelesaian</div>
+    <div class="at p3-given" style="left:107px; top:171px;">Diketahui: V = 6 V, R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = 10 Ω (R<sub>2</sub> dan R<sub>3</sub> paralel)</div>
+    <div class="p3-vrule" style="left:1029px; top:253px; height:734px;"></div>
+
+    <div class="at p3-h s" style="left:107px; top:285px;">1. Hambatan paralel</div>
+    <div class="at" style="left:107px; top:400px;"><div class="m" data-step="1" style="gap:30px;">
+      <span class="frac" style="--w:64px"><span>1</span><span>R<sub>p</sub></span></span><span>=</span>
+      <span class="frac" style="--w:64px"><span>1</span><span>R<sub>2</sub></span></span><span>+</span>
+      <span class="frac" style="--w:64px"><span>1</span><span>R<sub>3</sub></span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>1</span><span>10</span></span><span>+</span>
+      <span class="frac" style="--w:72px"><span>1</span><span>10</span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>2</span><span>10</span></span></div></div>
+    <div class="at" style="left:107px; top:565px;"><div class="m" data-step="1">
+      <span>R<sub>p</sub> =</span><span class="frac" style="--w:72px"><span>10</span><span>2</span></span><span>= 5 Ω</span></div></div>
+
+    <div class="at p3-h s" style="left:107px; top:712px;">2. Hambatan total</div>
+    <div class="at" style="left:107px; top:800px;"><div class="m" data-step="2"><span>R<sub>total</sub> = R<sub>1</sub> + R<sub>p</sub> = 10 + 5 = 15 Ω</span></div></div>
+
+    <div class="at p3-h s" style="left:1072px; top:285px;">3. Arus total</div>
+    <div class="at" style="left:1072px; top:400px;"><div class="m" data-step="3">
+      <span>I =</span><span class="frac" style="--w:134px"><span>V</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>6</span><span>15</span></span><span>= 0,4 A</span></div></div>
+
+    <div class="at p3-h s" style="left:1072px; top:539px;">4. Arus tiap cabang</div>
+    <div class="at" style="left:1072px; top:618px;"><div class="m" data-step="4"><span>V<sub>p</sub> = I × R<sub>p</sub> = 0,4 × 5 = 2 V</span></div></div>
+    <div class="at" style="left:1072px; top:746px;"><div class="m" data-step="4">
+      <span>I<sub>2</sub> =</span><span class="frac" style="--w:64px"><span>V<sub>p</sub></span><span>R<sub>2</sub></span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>2</span><span>10</span></span><span>= 0,2 A</span></div></div>
+    <div class="at" style="left:1072px; top:878px;"><div class="p3-ans" data-step="5" style="font-size:60px;">I<sub>1</sub> = 0,4 A</div></div>
+    <div class="at" style="left:1072px; top:958px;"><div class="p3-ans" data-step="5" style="font-size:60px;">I<sub>2</sub> = I<sub>3</sub> = 0,2 A</div></div>
+  </section>
+
+  <!-- 20 · Soal: (R1 + R2) ∥ R3, cari hambatan total -->
+  <section class="slide" id="soal-campuran-2">
+    <div class="p3-draw" data-draw="campuran-2"></div>
+  </section>
+
+  <!-- 21 · Penyelesaian: (R1 + R2) ∥ R3 -->
+  <section class="slide" id="solusi-campuran-2">
+    <div class="at p3-head" style="left:124px; top:104px;">Penyelesaian</div>
+    <div class="at p3-given" style="left:124px; top:181px;">Diketahui: R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = 10 Ω</div>
+
+    <div class="at p3-h s" style="left:124px; top:293px;">1. Cabang atas (R<sub>1</sub> dan R<sub>2</sub> seri)</div>
+    <div class="at" style="left:139px; top:373px;"><div class="m b" data-step="1"><span>R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> = 10 + 10 = 20 Ω</span></div></div>
+
+    <div class="at p3-h s" style="left:124px; top:491px;">2. R<sub>s</sub> paralel dengan R<sub>3</sub></div>
+    <div class="at" style="left:139px; top:618px;"><div class="m b" data-step="2" style="gap:26px;">
+      <span class="frac" style="--w:144px"><span>1</span><span>R<sub>total</sub></span></span><span>=</span>
+      <span class="frac" style="--w:72px"><span>1</span><span>R<sub>s</sub></span></span><span>+</span>
+      <span class="frac" style="--w:72px"><span>1</span><span>R<sub>3</sub></span></span><span>=</span>
+      <span class="frac" style="--w:78px"><span>1</span><span>20</span></span><span>+</span>
+      <span class="frac" style="--w:78px"><span>1</span><span>10</span></span><span>=</span>
+      <span class="frac" style="--w:78px"><span>1</span><span>20</span></span><span>+</span>
+      <span class="frac" style="--w:78px"><span>2</span><span>20</span></span><span>=</span>
+      <span class="frac" style="--w:78px"><span>3</span><span>20</span></span></div></div>
+    <div class="at" style="left:160px; top:805px;"><div class="m b" data-step="3">
+      <span>R<sub>total</sub> =</span><span class="frac" style="--w:78px"><span>20</span><span>3</span></span><span>≈ 6,7 Ω</span></div></div>
+    <div class="at" style="left:124px; top:950px;"><div class="p3-ans" data-step="4" style="font-size:62px;">R<sub>total</sub> ≈ 6,7 Ω</div></div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/js/deck.js"></script>
+<script src="js/p3.js"></script>
+</body>
+</html>

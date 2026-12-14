@@ -1,0 +1,18 @@
+/* owned by instalasi.js — slides #inst-1, #inst-3 (classes .in-*) */
+.in-svg { position: absolute; inset: 0; }
+.in-svg .in-lbl { font: 700 30px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.in-svg .in-out { font-size: 28px; fill: var(--maroon); }
+.in-svg .in-tag text { font: 700 19px var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.in-svg .in-badge text { font: 800 26px var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.in-svg .in-cont { transition: filter .6s var(--ease); }
+.in-svg .in-cont.live { filter: drop-shadow(0 0 6px rgba(255, 196, 80, .9)) drop-shadow(0 0 14px rgba(255, 196, 80, .45)); }
+.in-svg .in-clips { transition: filter .6s var(--ease); }
+.in-svg .in-clips.on { filter: drop-shadow(0 0 5px rgba(63, 163, 77, .95)) drop-shadow(0 0 12px rgba(242, 200, 27, .6)); }
+
+.in-ctl { position: absolute; right: 120px; top: 86px; z-index: 3; display: flex; gap: 16px; align-items: center; }
+.in-ctl .chip { font-size: 26px; padding: 16px 26px; }
+.in-ctl .in-gy { width: 18px; height: 18px; background: repeating-linear-gradient(45deg, #3a9d3f 0 5px, #F2C81B 5px 10px) !important; border: 1px solid rgba(0,0,0,.2); }
+.in-plug { width: 14px; height: 14px; border-radius: 50%; background: #9aa0a6; transition: background .3s, box-shadow .3s; }
+.in-ctl .chip[aria-pressed="true"] .in-plug { background: #FFD666; box-shadow: 0 0 8px #FFD666; }
+.in-seg button { display: inline-flex; align-items: center; gap: 12px; font-size: 28px; padding: 16px 30px; }
+.in-sd { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }

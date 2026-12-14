@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Pertemuan 4: Dari Mana Listrik Kita Berasal? Generator dan Listrik AC/DC">
+<title>P4 · Generator dan Listrik AC/DC</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/kit.css">
+<link rel="stylesheet" href="css/p4.css">
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+  <!-- 1 · Judul -->
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Dari Mana Listrik Kita Berasal?</h1>
+    <div class="sub">Generator dan Listrik AC/DC</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- 2 · Materi sebelumnya -->
+  <section class="slide" id="materi-sebelumnya">
+    <div class="t2" style="top:106px;">Materi sebelumnya</div>
+    <div class="recap">
+      <div class="c"><h3>Arus (I)</h3><p>aliran muatan · Ampere (A)</p></div>
+      <div class="c"><h3>Tegangan (V)</h3><p>dorongan yang membuat<br>arus mengalir · Volt (V)</p></div>
+      <div class="c"><h3>Daya (P)</h3><p>energi tiap detik · Watt (W)</p><div class="f">P = I × V</div></div>
+      <div class="c"><h3>Energi (E)</h3><p>daya × waktu · Wh atau kWh</p><div class="f">E = P × t</div></div>
+      <div class="c"><h3>Hukum Ohm</h3><p>hubungan arus, tegangan,<br>hambatan</p><div class="f">V = I × R</div></div>
+      <div class="c"><h3>Seri dan paralel</h3><p>dua cara menyusun<br>komponen</p><div class="f" style="left:436px;">R seri = R<sub>1</sub> + R<sub>2</sub> + …</div></div>
+    </div>
+  </section>
+
+  <!-- 3 · Dari mana listrik kita berasal? (foto steker) -->
+  <section class="slide" id="dari-mana">
+    <img class="bleed-img" src="img/steker-stopkontak.jpg" alt="Tangan mencolokkan steker ke stop kontak">
+    <div class="on-photo ink" style="left:0; right:0; top:84px; text-align:center; font-size:84px;">Dari mana listrik<br>kita berasal?</div>
+  </section>
+
+  <!-- 4 · PLTA Jelok: pipa pesat -->
+  <section class="slide" id="plta-jelok-foto">
+    <img class="bleed-img" src="img/plta-jelok-pipa.jpg" alt="Pipa pesat dan gardu PLTA Jelok">
+    <img class="ph" src="img/plta-jelok-pipa-2.jpg" alt="Pipa pesat PLTA Jelok dari dekat" style="left:1100px; top:40px; width:780px; height:508px; border-radius:16px;">
+    <div class="on-photo white" style="left:106px; top:90px;">PLTA Jelok, Tuntang,<br>Kab. Semarang</div>
+  </section>
+
+  <!-- 5 · PLTA Timo -->
+  <section class="slide" id="plta-timo">
+    <img class="bleed-img" src="img/plta-timo.jpg" alt="Gedung PLTA Timo">
+    <div class="cap-box" style="left:96px; top:84px;">PLTA Timo, Pringapus,<br>Kab. Semarang</div>
+  </section>
+
+  <!-- 6 · Peta: Rawa Pening, PLTA Jelok, PLTA Timo -->
+  <section class="slide" id="peta">
+    <img class="bleed-img" src="img/peta-salatiga.jpg" alt="Peta Rawa Pening, PLTA Jelok (±20 MW) dan PLTA Timo (12 MW) dekat Ambarawa dan Salatiga">
+  </section>
+
+  <!-- 7 · PLTA Jelok: data -->
+  <section class="slide" id="plta-jelok">
+    <div class="t2" style="top:100px;">PLTA Jelok, Tuntang, Kab. Semarang</div>
+    <dl class="facts">
+      <dt>Lokasi</dt><dd>Tuntang, Kab. Semarang</dd>
+      <dt>Sumber air</dt><dd>Rawa Pening</dd>
+      <dt>Dibangun</dt><dd>akhir 1930-an (Hindia Belanda), masih aktif</dd>
+    </dl>
+    <div class="mw-box"><div class="big">≈ 20 MW</div><div class="sm">4 × 5,12 MW<br>salah satu PLTA tertua<br>di Indonesia</div></div>
+    <div class="framed" style="left:1068px; top:294px; width:762px; height:654px;"><img src="img/plta-jelok-turbin.jpg" alt="Turbin dan generator di dalam PLTA Jelok"></div>
+    <a class="credit" href="https://www.antarafoto.com/id/view/526693/produksi-listrik-plta-jelok" target="_blank" rel="noopener" style="left:1068px; top:962px;">Foto: antarafoto.com</a>
+  </section>
+
+  <!-- 8 · Pertanyaan: berapa rumah? -->
+  <section class="slide cream" id="pertanyaan">
+    <div class="q8" style="top:334px;">
+      <div class="lb">Pertanyaan</div>
+      <p>PLTA Jelok menghasilkan listrik 20 MW.<br>Berapa jumlah rumah yang bisa ditenagai<br>oleh PLTA ini jika rata-rata rumah<br>menggunakan listrik 900 VA (900 Watt)?</p>
+    </div>
+  </section>
+
+  <!-- 9 · Penyelesaian: 22.000 rumah (build per langkah) -->
+  <section class="slide" id="penyelesaian">
+    <div class="ey" style="top:66px;">Penyelesaian</div>
+    <div class="t2" style="top:128px;">PLTA Jelok cukup untuk sekitar 22.000 rumah</div>
+    <div class="solve">
+      <div class="rw" data-step="1"><div class="n">1</div><div class="lb">Langkah 1 · ubah satuan</div><div class="fx">20 MW = 20.000.000 W</div><div class="val">20.000.000 W</div></div>
+      <div class="rw" data-step="2"><div class="n">2</div><div class="lb">Langkah 2 · daya satu rumah</div><div class="fx">900 VA ≈ 900 W</div><div class="val">900 W</div></div>
+      <div class="rw" data-step="3"><div class="n">3</div><div class="lb">Langkah 3 · bagi</div><div class="fx">20.000.000 W ÷ 900 W</div><div class="val solid">≈ 22.000 rumah</div></div>
+    </div>
+    <div class="foot9" data-step="3">22.000 rumah hanya seukuran 2-3 kecamatan</div>
+  </section>
+
+  <!-- 10 · Perbandingan daya pembangkit (bar chart, animasi masuk) -->
+  <section class="slide" id="pembangkit-besar">
+    <div class="bars">
+      <div class="br"><div class="nm">PLTU Tanjung Jati B</div><div class="ds">Jepara · batu bara · 4 × 660 MW</div><div class="bar" style="width:552px;"></div><div class="vl" style="left:1164px;">2.640 MW</div></div>
+      <div class="br"><div class="nm">PLTU Batang</div><div class="ds">Batang · batu bara · 2 × 1.000 MW</div><div class="bar" style="width:418px;"></div><div class="vl" style="left:1030px;">2.000 MW</div></div>
+      <div class="br"><div class="nm">PLTGU Tambak Lorok</div><div class="ds">Semarang · gas</div><div class="bar" style="width:354px;"></div><div class="vl" style="left:966px;">1.697 MW</div></div>
+      <div class="br"><div class="nm">PLTA Jelok</div><div class="ds">Tuntang · air · 4 × 5,12 MW</div><div class="bar thin"></div><div class="vl ink" style="left:612px;">≈ 20 MW</div></div>
+    </div>
+  </section>
+
+  <!-- 11 · Jaringan Jawa-Bali -->
+  <section class="slide" id="jaringan">
+    <img class="bleed-img" src="img/jaringan-jawa-bali.jpg" alt="Ilustrasi pembangkit, transmisi, gardu induk, rumah, pabrik dan kampus dalam satu jaringan">
+    <div class="lead11">Semua masuk ke jaringan <b class="mar">Jawa-Bali</b> yang saling terhubung</div>
+  </section>
+
+  <!-- 12 · Apa yang sama dari pembangkit ini? -->
+  <section class="slide" id="apa-yang-sama">
+    <div class="t2 center" style="top:140px;">Apa yang sama dari pembangkit listrik ini?</div>
+    <div class="plants">
+      <figure><div class="fr"><img src="img/foto-plta.jpg" alt="PLTA"></div><figcaption>PLTA<br>Tenaga Air</figcaption></figure>
+      <figure><div class="fr"><img src="img/foto-pltu.jpg" alt="PLTU Tanjung Jati B"></div><figcaption>PLTU<br>Tenaga Uap</figcaption></figure>
+      <figure><div class="fr"><img src="img/foto-pltg.jpg" alt="PLTG"></div><figcaption>PLTG<br>Tenaga Gas</figcaption></figure>
+    </div>
+    <a class="credit" href="https://commons.wikimedia.org/w/index.php?search=Tanjung+Jati+B" target="_blank" rel="noopener" style="left:0; right:0; top:1010px; text-align:center;">Foto PLTU: Wikimedia Commons (Tanjung Jati B)</a>
+  </section>
+
+  <!-- 13 · Skema PLTA -->
+  <section class="slide" id="skema-plta">
+    <img class="bleed-img" src="img/skema-plta.jpg" alt="Skema PLTA: air memutar turbin, generator, trafo, lalu listrik ke jaringan">
+  </section>
+
+  <!-- 14 · Skema PLTU -->
+  <section class="slide" id="skema-pltu">
+    <img class="bleed-img" src="img/skema-pltu.jpg" style="object-position:top" alt="Skema PLTU: batu bara, boiler, uap, turbin, generator, trafo">
+  </section>
+
+  <!-- 15 · Skema PLTG -->
+  <section class="slide" id="skema-pltg">
+    <img class="bleed-img" src="img/skema-pltg.jpg" alt="Skema Pembangkit Listrik Tenaga Gas">
+  </section>
+
+  <!-- 16 · Semua pembangkit memutar generator -->
+  <section class="slide" id="semua-generator">
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <defs><marker id="ah16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#434343"/></marker>
+            <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A31F34"/></marker></defs>
+      <g stroke="#434343" stroke-width="2.5" fill="none">
+        <line x1="560" y1="242" x2="786" y2="546" marker-end="url(#ah16)"/>
+        <line x1="560" y1="396" x2="786" y2="547" marker-end="url(#ah16)"/>
+        <line x1="560" y1="548" x2="786" y2="548" marker-end="url(#ah16)"/>
+        <line x1="560" y1="702" x2="786" y2="549" marker-end="url(#ah16)"/>
+        <line x1="560" y1="856" x2="786" y2="550" marker-end="url(#ah16)"/>
+      </g>
+      <line x1="1212" y1="548" x2="1296" y2="548" stroke="#A31F34" stroke-width="5" marker-end="url(#ahm)"/>
+    </svg>
+    <div class="srcs" style="left:116px; top:178px; gap:32px;">
+      <div class="sb" style="width:440px; height:122px;"><b class="a" style="left:36px; top:16px; font-size:40px;">Air</b><span class="a soft" style="left:266px; top:14px; font-size:28px;">PLTA</span></div>
+      <div class="sb" style="width:440px; height:122px;"><b class="a" style="left:36px; top:16px; font-size:40px;">Batu bara</b><span class="a soft" style="left:266px; top:14px; font-size:28px;">PLTU</span></div>
+      <div class="sb" style="width:440px; height:122px;"><b class="a" style="left:36px; top:16px; font-size:40px;">Gas</b><span class="a soft" style="left:266px; top:14px; font-size:28px;">PLTGU</span></div>
+      <div class="sb" style="width:440px; height:122px;"><b class="a" style="left:36px; top:16px; font-size:40px;">Solar</b><span class="a soft" style="left:266px; top:44px; font-size:28px;">Genset</span></div>
+      <div class="sb" style="width:440px; height:122px;"><b class="a" style="left:36px; top:34px; font-size:40px;">Nuklir</b><span class="a soft" style="left:266px; top:38px; font-size:28px;">PLTN</span></div>
+    </div>
+    <div class="gen-c" style="left:808px; top:358px; width:380px; height:380px;"><b style="font-size:40px;">Generator</b><span style="font-size:40px;">berputar</span></div>
+    <div class="a" style="left:1374px; top:452px; width:438px; height:188px; background:#F3F3F3; border-radius:22px; display:grid; place-items:center; font:600 52px var(--font);">Listrik</div>
+    <div class="a" style="right:128px; top:132px; text-align:right; font:700 56px/1.22 var(--font);">Semua pembangkit listrik bekerja<br>dengan memutar generator</div>
+  </section>
+
+  <!-- 17 · Bagian: Generator -->
+  <section class="slide sec" id="generator">
+    <div class="ring" style="left:1310px; top:413px; width:612px; height:612px;"></div>
+    <div class="ring" style="left:1229px; top:288px; width:908px; height:908px;"></div>
+    <div class="a" style="left:176px; top:340px; font:700 118px var(--font); ">Generator</div>
+    <div class="a" style="left:176px; top:516px; font:400 50px/1.2 var(--font); color:rgba(255,255,255,.92);">Bagaimana generator bisa<br>menghasilkan listrik</div>
+    <img class="ph" src="img/generator-plta.jpg" alt="Deretan generator di ruang mesin PLTA" style="left:948px; top:146px; width:870px; height:788px; border-radius:36px;">
+  </section>
+
+  <!-- 18 · Video: percobaan Ørsted (YouTube) -->
+  <section class="slide" id="video-orsted">
+    <div class="media full" data-yt="bjRAfNSe1E0" data-poster="img/orsted-kompas.jpg" data-label="Video · jarum kompas di dekat kawat berarus"></div>
+  </section>
+
+  <!-- 19 · Ørsted: listrik menghasilkan magnet -->
+  <section class="slide" id="orsted">
+    <div class="ey" style="top:114px;">Ørsted, 1820</div>
+    <div class="t2" style="top:178px;">Arus listrik bisa menggerakkan jarum kompas</div>
+    <img class="ph" src="img/orsted.jpg" alt="Potret Hans Christian Ørsted" style="left:116px; top:330px; width:376px; height:498px;">
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <defs><marker id="ah19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A31F34"/></marker>
+        <filter id="sh19" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="2" dy="3" stdDeviation="2" flood-opacity=".25"/></filter></defs>
+      <line x1="768" y1="377" x2="1028" y2="377" stroke="#A31F34" stroke-width="4" marker-end="url(#ah19)"/>
+      <rect x="652" y="416" width="576" height="354" fill="none" stroke="#434343" stroke-width="7" filter="url(#sh19)"/>
+      <circle cx="958" cy="588" r="125" fill="#fff" stroke="#434343" stroke-width="5"/>
+      <path d="M1018 503 L972 600 L900 672 L944 576 Z" fill="#A31F34"/>
+      <circle cx="958" cy="588" r="10" fill="#434343"/>
+      <rect x="826" y="724" width="228" height="94" rx="16" fill="#434343"/>
+      <rect x="1054" y="746" width="20" height="50" fill="#434343"/>
+      <text x="940" y="782" text-anchor="middle" font-family="Inter" font-size="32" fill="#fff">baterai</text>
+    </svg>
+    <div class="a mar" style="left:776px; top:306px; font-size:30px;">arus</div>
+    <div class="a soft" style="left:600px; width:756px; top:842px; text-align:center; font-size:34px;">Jarum berbelok saat arus mengalir</div>
+    <div class="a" style="left:1314px; top:444px; width:498px; height:248px; border-radius:36px; background:var(--maroon); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font:400 50px/1.17 var(--font);"><b>Listrik</b><span>menghasilkan</span><b>magnet</b></div>
+  </section>
+
+  <!-- 20 · Video: magnet & kumparan (Drive) -->
+  <section class="slide" id="video-faraday-2">
+    <div class="media full" data-mp4="video/faraday-2.mp4" data-drive="1dtYonrdqMgJKFEH3Few-Ek3Hjh7kJ1kR" data-poster="img/faraday-2.jpg" data-label="Video · kumparan dan galvanometer"></div>
+  </section>
+
+  <!-- 21 · Video: galvanometer & kumparan (Drive) -->
+  <section class="slide" id="video-faraday-1">
+    <div class="media full" data-mp4="video/faraday-1.mp4" data-drive="1TUNmWogRO4AokLHcPuHn5r6ZM30K0GlF" data-poster="img/faraday-1.jpg" data-label="Video · magnet dan kumparan"></div>
+  </section>
+
+  <!-- 22 · Faraday: magnet bergerak menghasilkan arus -->
+  <section class="slide" id="faraday">
+    <div class="ey" style="top:94px;">Michael Faraday (1800)</div>
+    <div class="t2" style="top:156px;">Magnet yang bergerak menghasilkan arus listrik</div>
+    <img class="ph" src="img/faraday.jpg" alt="Potret Michael Faraday" style="left:126px; top:292px; width:432px; height:612px; border-radius:28px;">
+    <div class="fcard" style="top:292px; background:#F4F1EA;"><h3 class="mar">Magnet bergerak</h3><p>Muncul arus listrik, lampu<br>bisa menyala</p></div>
+    <div class="fcard" style="top:608px; background:#F3F3F3;"><h3 class="ink">Magnet diam</h3><p>Tidak muncul arus listrik.<br>Lampu mati</p></div>
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <defs><marker id="ah22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A31F34"/></marker>
+        <g id="coil22" fill="none" stroke="#BD6E2C" stroke-width="5">
+          <ellipse cx="828" cy="0" rx="26" ry="86"/><ellipse cx="871" cy="0" rx="26" ry="86"/><ellipse cx="914" cy="0" rx="26" ry="86"/>
+          <ellipse cx="957" cy="0" rx="26" ry="86"/><ellipse cx="1000" cy="0" rx="26" ry="86"/><ellipse cx="1043" cy="0" rx="26" ry="86"/>
+        </g></defs>
+      <rect x="629" y="383" width="86" height="65" fill="#A31F34"/><rect x="715" y="383" width="86" height="65" fill="#9E9E9E"/>
+      <text x="672" y="426" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#fff">N</text>
+      <text x="758" y="426" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#fff">S</text>
+      <use href="#coil22" y="415"/>
+      <line x1="1070" y1="415" x2="1130" y2="415" stroke="#434343" stroke-width="3"/>
+      <circle cx="1176" cy="415" r="47" fill="#F2B53F" stroke="#434343" stroke-width="3"/>
+      <line x1="620" y1="521" x2="788" y2="521" stroke="#A31F34" stroke-width="4" marker-end="url(#ah22)"/>
+      <use href="#coil22" y="732"/>
+      <rect x="811" y="700" width="87" height="65" fill="#A31F34"/><rect x="898" y="700" width="87" height="65" fill="#9E9E9E"/>
+      <text x="854" y="743" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#fff">N</text>
+      <text x="941" y="743" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#fff">S</text>
+      <line x1="1070" y1="732" x2="1130" y2="732" stroke="#434343" stroke-width="3"/>
+      <circle cx="1176" cy="732" r="47" fill="#E3E3E3" stroke="#434343" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <!-- 23 · Simulasi PhET Generator -->
+  <section class="slide" id="phet-generator">
+    <div class="media full" data-embed="https://phet.colorado.edu/sims/html/generator/latest/generator_all.html?colorProfile=projector" data-poster="img/phet-generator.jpg" data-label="Klik untuk membuka simulasi di sini"></div>
+    <a class="sim-chip" href="https://phet.colorado.edu/sims/html/generator/latest/generator_all.html?colorProfile=projector" target="_blank" rel="noopener">
+      <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span><span>PhET Generator Simulator</span>
+    </a>
+  </section>
+
+  <!-- 24 · Video: animasi generator (Drive) -->
+  <section class="slide" id="video-generator">
+    <div class="media full" data-mp4="video/generator-1.mp4" data-drive="1xFQne-FMhUPVsvV3f2owZZ_IZMd4m8To" data-poster="img/generator-1.jpg" data-label="Video · kumparan berputar di antara magnet"></div>
+  </section>
+
+  <!-- 25 · Tegangan generator naik turun (AC, animasi titik) -->
+  <section class="slide" id="gelombang-ac">
+    <div class="t2" style="top:100px;">Tegangan generator nilainya naik turun</div>
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <line x1="152" y1="272" x2="152" y2="868" stroke="#9E9E9E" stroke-width="3"/>
+      <line x1="152" y1="568" x2="1236" y2="568" stroke="#9E9E9E" stroke-width="3"/>
+      <path data-wave="152,1232,568,280,2" fill="none" stroke="#A31F34" stroke-width="5" stroke-linecap="round"/>
+      <circle class="wdot" r="15" cx="152" cy="568" style="display:none"/>
+    </svg>
+    <div class="lbl soft" style="left:84px; top:282px; font-size:36px;">+</div>
+    <div class="lbl soft" style="left:86px; top:808px; font-size:36px;">−</div>
+    <div class="lbl mar up" style="left:238px; top:254px;">arus ke satu arah</div>
+    <div class="lbl mar dn" style="left:448px; top:872px;">arus berbalik arah</div>
+    <div class="lbl soft" style="left:1156px; top:584px;">waktu</div>
+    <div class="boxAC"><b>AC</b><span>alternating current<br>arus bolak-balik</span></div>
+    <div class="boxHz"><b>50 Hz</b><span>listrik PLN:<br>50 kali bolak-balik per detik</span></div>
+  </section>
+
+  <!-- 26 · Semua pembangkit → generator → AC -->
+  <section class="slide" id="pembangkit-ac">
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <defs><marker id="ah26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#434343"/></marker></defs>
+      <g stroke="#434343" stroke-width="2.5" fill="none">
+        <line x1="1100" y1="312" x2="1248" y2="500" marker-end="url(#ah26)"/>
+        <line x1="1100" y1="466" x2="1248" y2="502" marker-end="url(#ah26)"/>
+        <line x1="1100" y1="620" x2="1248" y2="504" marker-end="url(#ah26)"/>
+        <line x1="1100" y1="774" x2="1248" y2="506" marker-end="url(#ah26)"/>
+      </g>
+    </svg>
+    <div class="srcs" style="left:216px; top:248px; gap:32px;">
+      <div class="sb" style="width:872px; height:122px;"><b class="a" style="left:84px; top:36px; font-size:38px;">PLTA</b><span class="a" style="left:414px; top:36px; font-size:36px;">Gerakan air</span></div>
+      <div class="sb" style="width:872px; height:122px;"><b class="a" style="left:84px; top:36px; font-size:38px;">PLTU</b><span class="a" style="left:414px; top:36px; font-size:36px;">Uap batu bara</span></div>
+      <div class="sb" style="width:872px; height:122px;"><b class="a" style="left:84px; top:36px; font-size:38px;">PLTG</b><span class="a" style="left:414px; top:36px; font-size:36px;">Tekanan gas</span></div>
+      <div class="sb" style="width:872px; height:122px;"><b class="a" style="left:84px; top:36px; font-size:38px;">Genset</b><span class="a" style="left:414px; top:36px; font-size:36px;">Mesin diesel (solar)</span></div>
+    </div>
+    <div class="gen-c" style="left:1262px; top:286px; width:440px; height:440px;">
+      <b style="font-size:48px;">Generator</b><span style="font-size:30px;">kumparan + magnet</span><b style="font-size:46px;">→ AC</b>
+    </div>
+  </section>
+
+  <!-- 27 · Bagian: AC dan DC -->
+  <section class="slide sec" id="ac-dc">
+    <div class="ring" style="left:1428px; top:96px; width:688px; height:688px;"></div>
+    <div class="ring" style="left:1240px; top:-92px; width:1064px; height:1064px;"></div>
+    <div class="a" style="left:164px; top:396px; font:700 118px/1.2 var(--font);  white-space:nowrap;">Listrik AC (<i style="font-weight:400;">Bolak-balik</i>)<br>dan Listrik DC (<i style="font-weight:400;">Searah</i>)</div>
+  </section>
+
+  <!-- 28 · Listrik AC vs Listrik DC -->
+  <section class="slide" id="ac-vs-dc">
+    <div class="col28" style="left:130px; top:116px;"><h3>Listrik AC</h3><p>Listrik dengan gerakan arus<br>yang arahnya bolak-balik</p></div>
+    <div class="col28" style="left:1034px; top:132px;"><h3>Listrik DC</h3><p>Listrik dengan gerakan arus<br>yang arahnya searah</p></div>
+    <img class="ph" src="img/generator-galvanometer.webp" alt="Generator sederhana: kumparan di antara magnet N–S, tersambung ke galvanometer" style="left:156px; top:436px; width:680px; height:508px; object-fit:contain;">
+    <img class="ph" src="img/baterai.webp" alt="Baterai" style="left:1152px; top:456px; width:460px; height:460px; object-fit:contain;">
+  </section>
+
+  <!-- 29 · Simulator generator AC/DC (fajrul.com) -->
+  <section class="slide" id="sim-ac-dc">
+    <div class="media full" data-embed="https://fajrul.com/ac-dc-generator" data-poster="img/ac-dc-generator.jpg" data-label="Klik untuk membuka simulator di sini"></div>
+    <a class="url-link" href="https://fajrul.com/ac-dc-generator" target="_blank" rel="noopener">https://fajrul.com/ac-dc-generator</a>
+  </section>
+
+  <!-- 30 · Generator bisa menghasilkan AC atau DC (animasi titik) -->
+  <section class="slide" id="gen-ac-dc">
+    <div class="t2" style="top:96px;">Generator bisa menghasilkan AC atau DC</div>
+    <div class="gcard" style="left:116px; top:252px; width:824px; height:678px;"><div class="badge" style="left:312px; top:34px;">AC</div><div class="cap" style="top:570px;">arah arus bolak-balik</div></div>
+    <div class="gcard" style="left:980px; top:252px; width:824px; height:678px;"><div class="badge" style="left:312px; top:34px;">DC</div><div class="cap" style="top:570px;">arah arus selalu sama</div></div>
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <line x1="180" y1="642" x2="876" y2="642" stroke="#9E9E9E" stroke-width="3"/>
+      <line x1="1044" y1="642" x2="1740" y2="642" stroke="#9E9E9E" stroke-width="3"/>
+      <path data-wave="180,876,642,166,2" fill="none" stroke="#A31F34" stroke-width="5" stroke-linecap="round"/>
+      <path data-wave="1044,1740,642,166,2,abs" fill="none" stroke="#A31F34" stroke-width="5" stroke-linecap="round"/>
+      <circle class="wdot" r="13" cx="180" cy="642" style="display:none"/>
+      <circle class="wdot" r="13" cx="1044" cy="642" style="display:none"/>
+    </svg>
+  </section>
+
+  <!-- 31 · Kuis: AC atau DC? (klik kartu untuk jawaban) -->
+  <section class="slide cream" id="kuis-ac-dc">
+    <div class="t2" style="top:148px; font-size:86px;">AC atau DC?</div>
+    <div class="quiz">
+      <button data-a="ac"><span class="nm">Stop kontak</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="ac"><span class="nm">Kipas angin</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="ac"><span class="nm">Setrika</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="dc"><span class="nm">HP</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="dc"><span class="nm">Laptop</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="dc"><span class="nm">Aki</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="dc"><span class="nm">Power bank</span><span class="ans">AC / DC ?</span></button>
+      <button data-a="dc"><span class="nm">Panel surya</span><span class="ans">AC / DC ?</span></button>
+    </div>
+  </section>
+
+  <!-- 32 · Jawaban AC / DC -->
+  <section class="slide" id="jawaban-ac-dc">
+    <div class="ansc" style="left:116px;"><div class="hd" style="background:var(--maroon);">AC</div>
+      <div class="it">Stop kontak</div><div class="it">Kipas angin</div><div class="it">Setrika</div></div>
+    <div class="ansc" style="left:980px;"><div class="hd" style="background:#434343;">DC</div>
+      <div class="it">HP</div><div class="it">Laptop</div><div class="it">Aki</div><div class="it">Power bank</div><div class="it">Panel surya</div></div>
+    <div class="note32"><b>Catatan</b>HP dan laptop sendiri bekerja dengan DC dari baterai. Yang dicolok ke stop kontak adalah charger-nya.</div>
+  </section>
+
+  <!-- 33 · Keunggulan AC dan DC -->
+  <section class="slide" id="keunggulan-ac-dc">
+    <div class="gcard" style="left:116px; top:256px; width:824px; height:498px;"><div class="badge" style="left:312px; top:76px;">AC</div><div class="cap" style="top:270px; font-size:46px; line-height:1.17;">Keunggulan utama pada<br>distribusi listrik</div></div>
+    <div class="gcard" style="left:980px; top:256px; width:824px; height:498px;"><div class="badge" style="left:312px; top:76px;">DC</div><div class="cap" style="top:270px; font-size:46px; line-height:1.17;">Keunggulan utama pada<br>alat elektronik</div></div>
+  </section>
+
+  <!-- 34 · AC mudah diubah voltasenya (transmisi) -->
+  <section class="slide" id="transmisi">
+    <img class="bleed-img" src="img/transmisi.jpg" alt="Pembangkit, trafo penaik tegangan, SUTET 500 kV, gardu induk 150 kV, tiang trafo 20 kV, rumah 220 V">
+    <div class="hl" style="top:98px;">Listrik AC dapat diubah voltasenya dengan mudah sesuai kebutuhan.</div>
+    <div class="hs" style="top:172px;">Pada saat transmisi, voltase dinaikkan agar arus kecil dan energi<br>yang hilang minim. Lalu nilainya dikembalikan lagi di area pengguna.</div>
+  </section>
+
+  <!-- 35 · DC untuk elektronik -->
+  <section class="slide" id="elektronik-dc">
+    <img class="bleed-img" src="img/elektronik.jpg" alt="Adaptor mengubah 220 V AC menjadi 5 V DC untuk HP; papan rangkaian dengan dioda, kapasitor, transistor dan chip">
+    <div class="hl" style="top:98px;">Listrik DC dibutuhkan oleh barang elektronik (yang memiliki chip)</div>
+    <div class="hs" style="top:172px;">Sistem elektronik seperti transistor, dioda, hanya dapat<br>menyalurkan listrik bergerak di satu arah.</div>
+  </section>
+
+  <!-- 36 · Generator dibalik → motor listrik -->
+  <section class="slide sec" id="generator-motor">
+    <div class="ring" style="left:1344px; top:344px; width:536px; height:536px;"></div>
+    <div class="ring" style="left:1212px; top:212px; width:800px; height:800px;"></div>
+    <div class="a" style="left:180px; top:254px; font:700 88px var(--font);">Generator dibalik → motor listrik</div>
+    <div class="gm-lb" style="top:498px;">Generator</div>
+    <div class="gm-bx" style="left:518px; top:470px;">gerak</div><div class="gm-bx" style="left:960px; top:470px;">listrik</div>
+    <div class="gm-lb" style="top:662px;">Motor</div>
+    <div class="gm-bx" style="left:518px; top:634px;">listrik</div><div class="gm-bx" style="left:960px; top:634px;">gerak</div>
+    <svg class="ov" viewBox="0 0 1920 1080">
+      <defs><marker id="ah36" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <line x1="806" y1="528" x2="934" y2="528" stroke="#fff" stroke-width="5" marker-end="url(#ah36)"/>
+      <line x1="806" y1="692" x2="934" y2="692" stroke="#fff" stroke-width="5" marker-end="url(#ah36)"/>
+    </svg>
+    <div class="a" style="left:180px; top:858px; font:400 44px var(--font); color:rgba(255,255,255,.92);">Kita bahas minggu depan bersama listrik 1 fasa dan 3 fasa.</div>
+  </section>
+
+  <!-- 37 · Ringkasan -->
+  <section class="slide" id="ringkasan">
+    <div class="t2" style="top:100px;">Ringkasan</div>
+    <div class="sum">
+      <div class="rw"><div class="n">1</div><h3>Semua pembangkit memutar generator</h3><p>dari PLTA Jelok 20 MW sampai PLTU Tanjung Jati B 2.640 MW, semuanya masuk jaringan Jawa-Bali.</p></div>
+      <div class="rw"><div class="n">2</div><h3>Magnet yang bergerak menghasilkan arus</h3><p>Ørsted: listrik → magnet. Faraday: magnet bergerak → listrik. Generator = kumparan berputar.</p></div>
+      <div class="rw"><div class="n">3</div><h3>Generator menghasilkan AC</h3><p>arus bolak-balik; listrik PLN 50 Hz. AC menang karena tegangannya bisa dinaikkan trafo.</p></div>
+      <div class="rw"><div class="n">4</div><h3>DC tetap penting</h3><p>HP, aki, panel surya, mobil listrik. Charger mengubah 220 V AC menjadi 5 V DC.</p></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/js/deck.js"></script>
+<script src="js/p4.js"></script>
+</body>
+</html>
