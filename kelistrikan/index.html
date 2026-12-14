@@ -52,7 +52,13 @@
     @media (max-width: 560px) {
       .container { padding: 2rem 1rem; }
       header h1 { font-size: 1.5rem; }
-      .card { grid-template-columns: 1fr; gap: 0.9rem; }
+      /* phone: keep the row layout, small thumbnail on the left */
+      .list { gap: 0.75rem; }
+      .card { grid-template-columns: 116px 1fr; gap: 0.9rem; padding: 0.7rem; }
+      .thumb { border-radius: 6px; }
+      .meet { font-size: 0.7rem; margin-bottom: 0.2rem; }
+      .title { font-size: 0.95rem; margin-bottom: 0; }
+      .arrow { display: none; }
     }
 
     /* ---------- fullscreen slide player (opens over this page) ---------- */
