@@ -123,6 +123,7 @@ body.overview #remote-layer, body.overview #drone-layer { display: none; }
 /* ---- video clips (js/slides/video.js) ---- */
 .vid { position:absolute; inset:0; background:#000; overflow:hidden; z-index:6; }
 .vid-f, .vid-f iframe, .vid-f video { position:absolute; inset:0; width:1920px; height:1080px; border:0; pointer-events:none; }
+.vid.ad .vid-f iframe { pointer-events:auto; } .vid.ad .vid-b, .vid.ad .vid-t, .vid.ad .vid-s { display:none; }
 .vid-c { position:absolute; inset:0; background:#000; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; font:700 52px/1.4 Inter; transition:opacity .5s; pointer-events:none; }
 .vid-c.off { opacity:0; }
 .vid-c small { font:500 34px Inter; color:#aab2bc; }

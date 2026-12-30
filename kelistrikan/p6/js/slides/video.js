@@ -65,8 +65,12 @@
       f.src = `${ORG}/embed/${o.id}?enablejsapi=1&controls=0&disablekb=1&fs=0&rel=0&iv_load_policy=3&playsinline=1&mute=1&start=${Math.floor(o.start)}${WEB ? '&end=' + Math.ceil(o.end) : ''}&origin=${encodeURIComponent(location.origin)}`;
       window.addEventListener('message', this.on); this.el.querySelector('.vid-f').appendChild(f); this.msg.textContent = '';
       this.poll = setInterval(() => this.ok ? clearInterval(this.poll) : f.contentWindow && f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', ORG), 250);
+      // YouTube may play an ad first: the clip's own time stands still, so let clicks through to its Skip button until it moves again
+      this.mv = Date.now(); this.watch = setInterval(() => { this.ad(this.ok && this.want && Date.now() - this.mv > 1500); }, 400);
       this.late = setTimeout(() => { if (!this.ok) this.fail(); }, 9000);
     }
+    ad(on) { if (on === !!this.isAd) return; this.isAd = on; this.el.classList.toggle('ad', on); if (!on && document.activeElement === this.f) { this.f.blur(); window.focus(); } } // give the keyboard back to the deck
+    noCC() { this.cmd('unloadModule', 'captions'); this.cmd('setOption', 'captions', 'track', {}); }
     fail() { this.msg.innerHTML = `Video butuh internet<br><small>youtu.be/${this.o.id}</small>`; }
     cmd(func, ...args) { if (this.f && this.f.contentWindow) this.f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), ORG); }
     info(m) {
@@ -74,17 +78,18 @@
       if (!this.ok) { this.ok = true; clearTimeout(this.late); this.cmd('mute'); if (this.want) this.play(); else this.cmd('pauseVideo'); if (this.o.hold) this.cover.classList.add('off'); }
       const i = m.info; if (!i || typeof i !== 'object') return;
       if (typeof i.playerState === 'number') this.st = i.playerState;
-      if (i.playerState === 1) { this.cover.classList.add('off'); this.msg.textContent = ''; if (!this.cc) { this.cc = 1; this.cmd('unloadModule', 'captions'); } if (!this.want) this.cmd('pauseVideo'); else if (this.o.rate) this.cmd('setPlaybackRate', this.o.rate); }
+      if (i.playerState === 1) { this.cover.classList.add('off'); this.msg.textContent = ''; if (!this.want) this.cmd('pauseVideo'); else if (this.o.rate) this.cmd('setPlaybackRate', this.o.rate); }
       if (i.playerState === 0 && this.want) this.o.hold ? this.atEnd(this.d || this.t) : this.again();
       if (i.duration) this.d = i.duration;
+      if (typeof i.currentTime === 'number' && Math.abs(i.currentTime - (this.ct || 0)) > 0.01) { this.ct = i.currentTime; this.mv = Date.now(); if (this.want && (this.cc = (this.cc || 0) + 1) < 25) this.noCC(); }
       if (typeof i.currentTime === 'number') { if (!this.drag) this.t = i.currentTime; this.draw(); const n = i.currentTime, b = this.o.end;
         if (this.o.hold) { if (this.want && !this.drag && (this.prev ?? this.o.start) < b && n >= b) this.atEnd(b); this.prev = n; } else if (!this.free && this.want && b && n >= b) this.again(); }
     }
     again() { const n = Date.now(); if (n - (this.last || 0) < 1500) return; this.last = n; this.cmd('seekTo', this.o.start, true); this.cmd('playVideo'); }
-    play() { this.want = true; if (this.done) { this.done = false; const a = this.v ? this.a : this.o.start; this.prev = this.t = a; if (this.v) this.v.currentTime = a; else this.cmd('seekTo', a, true); } this.draw(); this.load(); if (this.v) return void this.v.play().catch(() => {}); if (!this.f) return; this.cmd('playVideo'); clearInterval(this.push); let n = 0; this.push = setInterval(() => { if (!this.want || this.st === 1 || ++n > 40) return clearInterval(this.push); if (this.st !== 3) this.cmd('playVideo'); }, 500); }
+    play() { this.want = true; this.mv = Date.now(); this.cc = 0; if (this.done) { this.done = false; const a = this.v ? this.a : this.o.start; this.prev = this.t = a; if (this.v) this.v.currentTime = a; else this.cmd('seekTo', a, true); } this.draw(); this.load(); if (this.v) return void this.v.play().catch(() => {}); if (!this.f) return; this.cmd('playVideo'); clearInterval(this.push); let n = 0; this.push = setInterval(() => { if (!this.want || this.st === 1 || ++n > 40) return clearInterval(this.push); if (this.st !== 3) this.cmd('playVideo'); }, 500); }
     pause() { this.want = false; this.draw(); if (this.v) this.v.pause(); this.cmd('pauseVideo'); }
-    sound() { this.mute = !this.mute; if (this.v) this.v.muted = this.mute; this.cmd(this.mute ? 'mute' : 'unMute'); this.draw(); }
-    drop() { this.want = false; this.free = false; this.drag = false; this.done = false; this.prev = undefined; this.t = 0; this.busy = null; if (this.v) { const v = this.v; this.v = null; v.pause(); v.removeAttribute('src'); v.remove(); } this.ok = false; this.cc = 0; this.st = -1; this.mute = true; clearInterval(this.push); clearInterval(this.poll); clearTimeout(this.late); window.removeEventListener('message', this.on); if (this.f) this.f.remove(); this.f = null; this.cover.classList.remove('off'); this.msg.textContent = ''; }
+    sound() { this.mute = !this.mute; this.cc = 0; if (this.v) this.v.muted = this.mute; this.cmd(this.mute ? 'mute' : 'unMute'); this.draw(); }
+    drop() { this.want = false; this.free = false; this.drag = false; this.done = false; this.prev = undefined; this.t = 0; this.busy = null; if (this.v) { const v = this.v; this.v = null; v.pause(); v.removeAttribute('src'); v.remove(); } this.ok = false; this.cc = 0; clearInterval(this.watch); this.ad(false); this.st = -1; this.mute = true; clearInterval(this.push); clearInterval(this.poll); clearTimeout(this.late); window.removeEventListener('message', this.on); if (this.f) this.f.remove(); this.f = null; this.cover.classList.remove('off'); this.msg.textContent = ''; }
   }
   window.Clip = Clip;
   const slide = (id, o) => Deck.register(id, {
