@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRM3003 Kelistrikan dan Elektronika · Materi 6: Pengantar Elektronika">
+<title>P6 · Pengantar Elektronika</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+<div id="viewport">
+<main id="deck">
+
+  <!-- shared 3D layer for the remote slides (js/slides/remote.js) -->
+  <div id="remote-layer"></div>
+  <div id="drone-layer"></div>
+
+  <section class="slide title grid" id="judul">
+    <div class="top"></div>
+    <div class="logo"><img src="../assets/img/logo-aii.png" alt="Akademi Inovasi Indonesia"></div>
+    <div class="course">Kelistrikan dan Elektronika</div>
+    <h1>Pengantar Elektronika</h1>
+    <div class="sub">Dari arus listrik menjadi informasi</div>
+    <div class="author">Fajrul Falah, S.Si, M.Sc</div>
+    <div class="bottom"><div class="site">inovasi.ac.id</div><div class="rest"></div></div>
+  </section>
+
+  <!-- A · Pembuka -->
+  <section class="slide" id="hidup"><div class="mount"></div></section>
+  <section class="slide" id="muatan"><div class="mount"></div></section>
+  <section class="slide" id="cerdas"><div class="mount"></div></section>
+  <section class="slide" id="elektronika"><div class="kt"></div><h1>Elektronika</h1></section>
+  <section class="slide" id="definisi"><div class="mount"></div></section>
+
+  <!-- B · Bongkar remote AC -->
+  <section class="slide bleed" id="remote"><div class="mount"></div></section>
+  <section class="slide bleed" id="sinyal"><div class="mount"></div></section>
+  <section class="slide" id="kode"><div class="mount"></div></section>
+  <section class="slide bleed" id="drone"><div class="mount"></div></section>
+  <section class="slide" id="pola"><div class="mount"></div></section>
+
+  <!-- C · Komponen -->
+  <section class="slide" id="komponen"><div class="mount"></div></section>
+  <section class="slide" id="resistor"><div class="mount"></div></section>
+  <section class="slide" id="kapasitor"><div class="mount"></div></section>
+  <section class="slide" id="dioda"><div class="mount"></div></section>
+  <section class="slide" id="penyearah"><div class="mount"></div></section>
+  <section class="slide" id="saklar"><div class="mount"></div></section>
+  <section class="slide" id="kuis"><div class="mount"></div></section>
+
+  <!-- D · Menyelam ke chip, lalu naik lagi -->
+  <section class="slide bleed" id="zoom-chip"><div class="mount"></div></section>
+  <section class="slide" id="selam"><div class="mount"></div></section>
+
+  <!-- D · Transistor mengolah informasi -->
+  <section class="slide" id="dan"><div class="mount"></div></section>
+  <section class="slide" id="atau"><div class="mount"></div></section>
+  <section class="slide" id="rantai"><div class="mount"></div></section>
+  <section class="slide" id="tambah"><div class="mount"></div></section>
+  <section class="slide" id="susun"><div class="mount"></div></section>
+  <section class="slide bleed" id="komputer"><div class="mount"></div></section>
+
+  <!-- E · Mikrokontroler -->
+  <section class="slide" id="jenis-ic"><div class="mount"></div></section>
+  <section class="slide" id="mikro"><div class="mount"></div></section>
+  <section class="slide" id="jenis"><div class="mount"></div></section>
+  <section class="slide" id="arduino"><div class="mount"></div></section>
+  <section class="slide grid" id="terima-kasih">
+    <div class="bar"></div>
+    <div class="pad" style="justify-content:center; align-items:center; text-align:center;">
+      <h1 style="font-size:160px; letter-spacing:-0.04em;"><span class="accent">Terima kasih</span></h1>
+    </div>
+  </section>
+
+
+</main>
+</div>
+
+<!-- chrome -->
+<button id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="cue" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="fs" aria-label="Layar penuh" title="Layar penuh (F)">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<div id="counter"></div>
+<div id="progress"></div>
+<div id="help"><div class="box">
+  <div><kbd>→</kbd><kbd>Space</kbd> berikutnya</div>
+  <div><kbd>←</kbd> sebelumnya</div>
+  <div><kbd>F</kbd> layar penuh</div>
+  <div><kbd>O</kbd> semua slide</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> awal / akhir</div>
+  <div><kbd>H</kbd> bantuan ini</div>
+</div></div>
+
+<script src="../assets/vendor/three.min.js"></script>
+<script>window.WEB_VIDEO = true;</script>  <!-- videos from YouTube, only the part used -->
+<script src="../assets/js/deck.js"></script>
+<script src="js/slides/common.js"></script>
+<script src="js/slides/kit.js"></script>
+<script src="js/slides/three-kit.js"></script>
+<script src="js/slides/video.js"></script>
+<script src="js/slides/pembuka.js"></script>
+<script src="js/slides/kota.js"></script>
+<script src="js/slides/remote.js"></script>
+<script src="js/slides/kode.js"></script>
+<script src="js/slides/drone.js"></script>
+<script src="js/slides/komponen.js"></script>
+<script src="js/slides/logika.js"></script>
+<script src="js/slides/susun.js"></script>
+<script src="js/slides/chip3d.js"></script>
+<script src="js/slides/mikro.js"></script>
+</body>
+</html>

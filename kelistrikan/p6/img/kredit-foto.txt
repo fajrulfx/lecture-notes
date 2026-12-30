@@ -1,0 +1,38 @@
+foto-resistor.jpg: Evan-Amos, domain publik
+https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.jpg
+
+foto-kapasitor.jpg: Personaamigable, CC BY-SA 4.0 (dipotong dan dicerahkan)
+https://commons.wikimedia.org/wiki/File:Condensadores_electroliticos.jpg
+
+foto-dioda.jpg: Nevit Dilmen (talk), CC BY-SA 3.0 (dipotong)
+https://commons.wikimedia.org/wiki/File:1N4007_Diode_1480378_79_80_HDR_Enhancer_cr.jpg
+
+foto-transistor.jpg: Benedikt.Seidl, domain publik
+https://commons.wikimedia.org/wiki/File:Transistors-white.jpg
+
+foto-led.jpg: Afrank99, CC BY-SA 2.0 (diputar dan dipotong)
+https://commons.wikimedia.org/wiki/File:LEDs.jpg
+
+foto-uno.jpg: Creative Tools, karya turunan JotaCartas, CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Arduino-uno-perspective-transparent.png
+
+foto-esp32.jpg: VectorVoyager, CC BY-SA 4.0 (dicerahkan)
+https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg
+
+foto-pico.jpg: Phiarc, CC BY-SA 4.0 (dipotong)
+https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_oblique.jpg
+
+foto-stm32.jpg: Ordercrazy, CC0 (dipotong dan dicerahkan)
+https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_STM_Nucleo_401.jpg
+
+foto-ic-logika.jpg: Mister rf, CC BY-SA 4.0 (latar diperluas)
+https://commons.wikimedia.org/wiki/File:SN7400N.jpg
+
+foto-ic-penguat.jpg: Retired electrician, CC0 (dipotong)
+https://commons.wikimedia.org/wiki/File:NE5532AP_dual_op_amp_02.jpg
+
+foto-ic-memori.jpg: Raimond Spekking, CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Emmerich_ISTEC_1003_-_board_-_Atmel_AT28C16-5256.jpg
+
+foto-ic-mcu.jpg: oomlout, CC BY-SA 2.0 (dipotong)
+https://commons.wikimedia.org/wiki/File:ATMEGA328P-PU_(2).jpg
